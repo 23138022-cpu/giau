@@ -64,7 +64,7 @@
       color: var(--tx);
       font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    button, select, input {
+    button, select, input, textarea {
       font: inherit;
       color: var(--tx);
       background: var(--cd);
@@ -72,10 +72,11 @@
       border-radius: 8px;
       padding: 6px 12px;
     }
-    button { cursor: pointer; transition: opacity 0.15s; }
+    button { cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
     button:hover:not(:disabled) { opacity: 0.9; }
     button.pr { background: var(--pr); color: #fff; border-color: var(--pr); font-weight: 600; }
     button.okb { background: var(--ok); color: #fff; border-color: var(--ok); font-weight: 600; }
+    button.erb { background: var(--er); color: #fff; border-color: var(--er); font-weight: 600; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.sm { padding: 4px 10px; font-size: 12px; }
 
@@ -90,12 +91,22 @@
       flex-wrap: wrap;
     }
     .top .rgt { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .bar { background: var(--wab); color: var(--wa); padding: 8px 16px; border-bottom: 1px solid var(--bd); }
+    .bar {
+      background: var(--wab);
+      color: var(--wa);
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .rb { color: #fff; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
 
     /* Bố cục chính và Sidebar */
-    .lay { display: flex; gap: 16px; padding: 16px; max-width: 1220px; margin: auto; }
-    nav { width: 235px; flex: none; display: flex; flex-direction: column; gap: 5px; }
+    .lay { display: flex; gap: 16px; padding: 16px; max-width: 1240px; margin: auto; }
+    nav { width: 238px; flex: none; display: flex; flex-direction: column; gap: 5px; }
     nav a {
       padding: 10px 12px;
       border-radius: 10px;
@@ -119,7 +130,7 @@
       background: var(--cd);
       border: 1px solid var(--bd);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 14px;
     }
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -168,18 +179,85 @@
     .okc { color: var(--ok); }
     .mu { color: var(--mu); }
 
-    /* Hộp thông báo & gợi ý */
+    /* Hộp thông báo & gợi ý giải quyết xung đột */
     .box { padding: 10px 12px; border-radius: 10px; margin: 8px 0; background: var(--erb); color: var(--er); }
     .box.w { background: var(--wab); color: var(--wa); }
     .box.i { background: var(--prb); color: var(--pr); }
     .box.s { background: var(--okb); color: var(--ok); }
     .sg {
-      margin: 6px 0 0 8px;
-      padding: 8px 10px;
+      margin: 8px 0 0 8px;
+      padding: 10px 12px;
       border-left: 3px solid var(--pr);
       background: var(--cd);
       color: var(--tx);
-      border-radius: 6px;
+      border: 1px solid var(--bd);
+      border-left-width: 4px;
+      border-radius: 8px;
+    }
+    .sg.best {
+      border-color: var(--ok);
+      background: var(--okb);
+    }
+
+    /* Giao diện Lớp học trang trọng */
+    .cls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cls-card {
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cls-card:hover {
+      border-color: var(--pr);
+      box-shadow: 0 3px 10px rgba(36, 87, 214, 0.08);
+    }
+    .cls-card.active {
+      border: 2px solid var(--pr);
+      background: var(--prb);
+    }
+    .cls-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Danh sách thứ tự ưu tiên */
+    .prio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      margin-bottom: 7px;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+    .prio-row.off { opacity: 0.58; }
+    .prio-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--pr);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex: none;
     }
 
     /* Bảng dữ liệu & Lưới Thời khóa biểu */
@@ -222,7 +300,7 @@
       padding: 10px 16px;
       border-radius: 10px;
       color: #fff;
-      max-width: 360px;
+      max-width: 400px;
       z-index: 99;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
@@ -241,14 +319,12 @@
 
   <script>
     // =========================================================================
-    // 1. CẤU HÌNH CHƯƠNG TRÌNH GDPT 2018 CẤP TIỂU HỌC
+    // 1. CẤU HÌNH CHƯƠNG TRÌNH GDPT 2018 CẤP TIỂU HỌC & BỘ QUY TẮC ƯU TIÊN
     // =========================================================================
     const D = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu'];
     const P = 7; // 7 tiết/ngày: Sáng T1-T4, Chiều T5-T7
     const DEF_MAXL = 30; // Định mức tối đa mặc định 30 tiết/tuần/giáo viên
 
-    // 14 môn học với số tiết/tuần theo từng khối [Khối 1, Khối 2, Khối 3, Khối 4, Khối 5]
-    // Tổng mỗi khối: K1=25, K2=25, K3=28, K4=30, K5=30 => 10 lớp = 264 tiết
     const SUB = [
       { id: 'CC',   n: 'Chào cờ',                  s: 'Chào cờ',  hr: 1,       per: [1, 1, 1, 1, 1] },
       { id: 'SHL',  n: 'Sinh hoạt lớp',            s: 'SH Lớp',   hr: 1,       per: [1, 1, 1, 1, 1] },
@@ -270,13 +346,88 @@
       s.col = `hsl(${i * 26} 75% 84%)`;
       return [s.id, s];
     }));
-    // Nhóm môn nền tảng chung của GVCN và các môn chuyên ngành
     const HR_BASE = ['CC', 'SHL', 'TOAN', 'TV', 'DD', 'HDTN'];
     const HR_123 = [...HR_BASE, 'TNXH'];
     const HR = SUB.filter(s => s.hr).map(s => s.id);
     const HX = ['CC', 'SHL', 'HDTN'];
 
-    // Mô tả phân quyền 3 vai trò
+    // Danh sách quy tắc ưu tiên xếp lịch:
+    // - Mục #2 mặc định là "Không để lớp trống tiết vào buổi sáng" (chèn giữa #1 và #3)
+    // - Giáo vụ có thể tự sắp xếp lại thứ tự ▲/▼ và bật/tắt các ưu tiên tùy chọn
+    const DEFAULT_RULES = [
+      {
+        id: 'NO_CLASH',
+        name: 'Không trùng giáo viên cùng một tiết học',
+        desc: 'Đảm bảo một giáo viên không bị xếp dạy hai lớp trong cùng một tiết.',
+        enabled: true,
+        optional: false
+      },
+      {
+        id: 'NO_MORNING_GAP',
+        name: 'Không để lớp trống tiết vào buổi sáng',
+        desc: 'Các tiết học buổi sáng (Tiết 1–4) của mỗi lớp luôn xếp liền mạch từ Tiết 1, không có tiết trống xen kẽ.',
+        enabled: true,
+        optional: false
+      },
+      {
+        id: 'NO_BUSY',
+        name: 'Không xếp vào buổi giáo viên báo bận (✕) đã duyệt',
+        desc: 'Tôn trọng lịch nghỉ / báo bận đã được Giáo vụ phê duyệt.',
+        enabled: true,
+        optional: false
+      },
+      {
+        id: 'MORNING_MAIN_WISH',
+        name: 'Ưu tiên Toán, Tiếng Việt buổi sáng & buổi GV chọn (★)',
+        desc: 'Xếp môn chính vào buổi sáng và đáp ứng nguyện vọng buổi muốn dạy ★ của giáo viên.',
+        enabled: true,
+        optional: false
+      },
+      {
+        id: 'CONTINUOUS_TEACHER',
+        name: 'Xếp tiết dạy của giáo viên liên tục, không ngắt quãng',
+        desc: 'Hạn chế tối đa tiết lủng (tiết trống giữa buổi) cho giáo viên.',
+        enabled: true,
+        optional: false
+      },
+      // Các ưu tiên bổ sung tùy chọn (Giáo vụ muốn thì nhấn bật, không muốn thì tắt)
+      {
+        id: 'NO_PE_LAST',
+        name: 'Không xếp Thể dục vào tiết cuối buổi (Tiết 4 & Tiết 7)',
+        desc: 'Tránh xếp Giáo dục thể chất vào tiết cuối buổi sáng hoặc cuối buổi chiều.',
+        enabled: true,
+        optional: true
+      },
+      {
+        id: 'NO_REPEAT_DAY',
+        name: 'Không lặp lại cùng một môn trong ngày (trừ Tiếng Việt)',
+        desc: 'Phân bổ đều các môn học trong tuần, tránh học dồn 2 tiết cùng môn trong một ngày.',
+        enabled: true,
+        optional: true
+      },
+      {
+        id: 'PREF_SUBJECT',
+        name: 'Ưu tiên phân công môn giáo viên đăng ký mong muốn',
+        desc: 'Ưu tiên giao đúng môn mà giáo viên đã đánh dấu mong muốn giảng dạy.',
+        enabled: false,
+        optional: true
+      },
+      {
+        id: 'LIGHT_AFTERNOON_12',
+        name: 'Giảm tải buổi chiều cho học sinh Khối 1 & Khối 2',
+        desc: 'Ưu tiên sắp xếp các tiết học của Khối 1 và Khối 2 vào buổi sáng.',
+        enabled: false,
+        optional: true
+      },
+      {
+        id: 'BALANCE_TEACHER_DAY',
+        name: 'Cân bằng số tiết dạy giữa các ngày trong tuần cho giáo viên',
+        desc: 'Hạn chế dồn quá nhiều tiết của một giáo viên vào cùng một ngày.',
+        enabled: false,
+        optional: true
+      }
+    ];
+
     const R = {
       P: {
         n: 'Hiệu trưởng',
@@ -297,25 +448,25 @@
         n: 'Giáo vụ',
         c: '#2457d6',
         can: [
-          'Cấp tài khoản cho giáo viên mới, thiết lập số tiết tối thiểu (minL) – tối đa (maxL), chuyên ngành & khối lớp',
-          'Duyệt nguyện vọng của giáo viên gửi lên trước khi chạy AI xếp lịch',
-          'Chạy AI xếp lịch 4 cấp độ ưu tiên (liên tục không ngắt quãng), xử lý xung đột theo gợi ý',
-          'Xem góp ý TKB dự kiến và phản hồi của giáo viên để điều chỉnh hoặc giải đáp',
-          'Gửi Dự thảo lên Hiệu trưởng duyệt'
+          'Đăng nhập vào tất cả các tài khoản giáo viên (trừ Hiệu trưởng) để kiểm tra hoặc hỗ trợ trực tiếp',
+          'Cập nhật số tiết mỗi tuần cho từng giáo viên và từng môn học theo khối, sau đó bấm Lưu',
+          'Quản lý lớp học trang trọng, liên hệ trực tiếp với giáo viên chủ nhiệm từng lớp',
+          'Tự sắp xếp thứ tự ưu tiên và bật/tắt các quy tắc ưu tiên xếp lịch AI',
+          'Giải quyết xung đột theo phương án ưu tiên tiện nhất cho giáo viên yêu cầu và tự động thông báo cho giáo viên còn lại'
         ],
         no: [
-          'Công bố Thời khóa biểu Chính thức',
-          'Đăng nhập thay người khác'
+          'Công bố Thời khóa biểu Chính thức (việc của Hiệu trưởng)',
+          'Đăng nhập vào tài khoản Hiệu trưởng'
         ]
       },
       T: {
         n: 'Giáo viên',
         c: '#12805c',
         can: [
-          'Xem môn, chuyên ngành và khối lớp mình được phân công cùng định mức tiết tối thiểu',
+          'Xem môn, chuyên ngành và khối lớp mình được phân công cùng định mức tiết mỗi tuần',
           'Chọn buổi muốn dạy ★ hoặc buổi bận ✕ (khi đợt đăng ký đang mở) và gửi Giáo vụ duyệt',
           'Xem trước Thời khóa biểu Dự kiến (Bản Dự thảo) và gửi góp ý trực tiếp cho Giáo vụ',
-          'Nhận thông báo khi lịch của mình bị thay đổi; đồng ý hoặc từ chối kèm lý do',
+          'Nhận thông báo khi lịch thay đổi hoặc tin nhắn liên hệ từ Giáo vụ/Hiệu trưởng',
           'Xem lịch dạy Chính thức đã công bố'
         ],
         no: [
@@ -332,9 +483,9 @@
       { id: 'lop',   t: 'Lớp & môn học',         r: 'PA' },
       { id: 'wish',  t: 'Đăng ký nguyện vọng',   r: 'PAT', b: () => rl() === 'A' ? pendWishCount() : 0 },
       { id: 'run',   t: 'Xếp lịch & xung đột',   r: 'A' },
-      { id: 'fb',    t: 'Thay đổi & góp ý GV',   r: 'A',   b: () => S.chg.filter(unRes).length + pendDraftFbCount() },
+      { id: 'fb',    t: 'Thay đổi & góp ý GV',   r: 'A',   b: () => S.chg.filter(unRes).length + pendDraftFbCount() + unreadTeacherReplies() },
       { id: 'tkb',   t: 'Thời khóa biểu',        r: 'PAT' },
-      { id: 'inbox', t: 'Thông báo',             r: 'T',   b: () => myPend() },
+      { id: 'inbox', t: 'Thông báo',             r: 'T',   b: () => myPend() + myUnreadMsgs() },
       { id: 'pub',   t: 'Phê duyệt & công bố',   r: 'P',   b: () => principalTaskCount() }
     ];
 
@@ -343,20 +494,40 @@
     const effPref = t => t && t.wishStatus === 'APPROVED' ? (t.approvedPref || t.pref) : [];
     const getMaxL = t => Number(t?.maxL) || DEF_MAXL;
     const getMinL = t => Number(t?.minL) || 0;
+    const getSubPer = (s, gIdx, st = S) => {
+      if (st.subPer && Array.isArray(st.subPer[s.id])) return Number(st.subPer[s.id][gIdx]) || 0;
+      return s.per[gIdx] || 0;
+    };
 
     // =========================================================================
-    // 2. PHÂN CÔNG GIẢNG DẠY & THUẬT TOÁN AI XẾP LỊCH 4 CẤP ĐỘ ƯU TIÊN
+    // 2. PHÂN CÔNG & THUẬT TOÁN AI THEO THỨ TỰ ƯU TIÊN DO GIÁO VỤ CHỌN
     // =========================================================================
+    function getRuleWeights(st = S) {
+      const rules = Array.isArray(st.rules) && st.rules.length ? st.rules : DEFAULT_RULES;
+      const w = {};
+      rules.forEach((r, idx) => {
+        if (!r.enabled) {
+          w[r.id] = 0;
+        } else {
+          // Thứ tự đứng trước (idx nhỏ) có trọng số cao hơn rõ rệt
+          const rankScore = Math.max(12, Math.round(220 * Math.pow(0.76, idx)));
+          w[r.id] = rankScore;
+        }
+      });
+      return w;
+    }
+
     function assign(st = S) {
+      const w = getRuleWeights(st);
+      const usePrefSubj = (w.PREF_SUBJECT || 0) > 0;
       const load = {};
       st.teachers.forEach(t => load[t.id] = 0);
       const out = [];
       st.classes.forEach(c => SUB.forEach(s => {
-        const n = s.per[c.g - 1];
+        const n = getSubPer(s, c.g - 1, st);
         if (!n) return;
         const h = st.teachers.find(x => x.cls === c.id);
         const ov = st.teachers.find(t => t.id === st.over[c.id + '_' + s.id]);
-        // GVCN chỉ dạy các môn nền tảng / chuyên ngành trên lớp chủ nhiệm và các lớp cùng khối thuộc chuyên ngành của mình
         const cand = st.teachers.filter(t =>
           t.subjects.includes(s.id) &&
           t.grades.includes(c.g) &&
@@ -370,14 +541,15 @@
         } else if (s.hr && h && cand.includes(h) && load[h.id] + n <= getMaxL(h)) {
           t = h;
         } else {
-          // Ưu tiên giáo viên chưa đạt số tiết tối thiểu (minL), sau đó tới môn mong muốn và tải thấp
           t = cand
             .filter(x => load[x.id] + n <= getMaxL(x))
             .sort((a, b) => {
               const aUnder = load[a.id] < getMinL(a) ? 1 : 0;
               const bUnder = load[b.id] < getMinL(b) ? 1 : 0;
               if (aUnder !== bUnder) return bUnder - aUnder;
-              return (load[a.id] - (effPref(a).includes(s.id) ? 4 : 0)) - (load[b.id] - (effPref(b).includes(s.id) ? 4 : 0));
+              const aBonus = usePrefSubj && effPref(a).includes(s.id) ? 5 : 0;
+              const bBonus = usePrefSubj && effPref(b).includes(s.id) ? 5 : 0;
+              return (load[a.id] - aBonus) - (load[b.id] - bBonus);
             })[0] || null;
         }
         if (t) load[t.id] += n;
@@ -389,6 +561,7 @@
 
     function build(st = S) {
       const A = assign(st);
+      const rw = getRuleWeights(st);
       const un = [];
       const tk = {};
       const nT = st.teachers.length;
@@ -417,18 +590,20 @@
         return a;
       };
 
-      // 4 Cấp độ ưu tiên của thuật toán AI:
-      // 1 (Bắt buộc): Không trùng giáo viên cùng tiết (H = 120)
-      // 2 (Bắt buộc): Không xếp vào buổi báo bận (U) đã duyệt (H = 120)
-      // 3 (Ưu tiên cao): Môn chính Toán/TV buổi sáng (mA = 9) & buổi giáo viên chọn ★ (wish = 7)
-      // 4 (Ưu tiên liền mạch): Xếp tiết dạy của giáo viên liên tục trong buổi, không ngắt quãng T1 -> T4 (gap = 18)
-      const H = 120;
-      const W = { wish: 7, gap: 18, mA: 9, td: 8, rep: 15 };
+      const wClash = rw.NO_CLASH || 0;
+      const wMornGap = rw.NO_MORNING_GAP || 0;
+      const wBusy = rw.NO_BUSY || 0;
+      const wMainWish = rw.MORNING_MAIN_WISH || 0;
+      const wCont = rw.CONTINUOUS_TEACHER || 0;
+      const wPeLast = rw.NO_PE_LAST || 0;
+      const wNoRep = rw.NO_REPEAT_DAY || 0;
+      const wLight12 = rw.LIGHT_AFTERNOON_12 || 0;
+      const wBalDay = rw.BALANCE_TEACHER_DAY || 0;
+
       const ix = (q, d, p) => q * 35 + d * 7 + p;
       const ss = (x, d, p) => tw[x.q][d + '_' + (p < 4 ? 0 : 1)];
       let best = null;
 
-      // Chạy 4 lần khởi tạo ngẫu nhiên + 50.000 bước tôi luyện mô phỏng (Simulated Annealing)
       for (let r = 0; r < 4; r++) {
         const G = {};
         const mv = {};
@@ -467,7 +642,6 @@
             ((x.s === 'CC' && cn[0] > 0) || (x.s === 'SHL' && cn[4] > 0) ? fixed : rest).push(x);
           });
 
-          // Cố định Chào cờ sáng Thứ Hai T1, Sinh hoạt lớp sáng Thứ Sáu tiết cuối buổi sáng
           fixed.forEach(x => {
             const d = x.s === 'CC' ? 0 : 4;
             const p = x.s === 'CC' ? 0 : Math.min(cn[4], 4) - 1;
@@ -493,9 +667,9 @@
           mv[c] = slots;
         }
 
-        // Tính tổng số tiết trống ngắt quãng giữa buổi sáng (T1-T4) và chiều (T5-T7) của giáo viên q
         const gaps = (q, d) => {
           let g = 0;
+          let dayCnt = 0;
           for (const [a, b] of [[0, 3], [4, 6]]) {
             let f = -1, l = 0, n = 0;
             for (let p = a; p <= b; p++) {
@@ -503,23 +677,37 @@
                 if (f < 0) f = p;
                 l = p;
                 n++;
+                dayCnt++;
               }
             }
             if (n > 1) g += l - f + 1 - n;
           }
-          return g;
+          const balPen = wBalDay > 0 && dayCnt > 5 ? (dayCnt - 5) * (wBalDay * 0.25) : 0;
+          return g * (wCont * 0.22) + balPen;
         };
 
         const cday = (c, d) => {
           let v = 0;
           const n = {};
+          const clsObj = st.classes.find(x => x.id === c);
+          // Kiểm tra tiết trống buổi sáng của lớp (quy tắc #2)
+          if (wMornGap > 0) {
+            let lastM = -1, cntM = 0;
+            for (let p = 0; p < 4; p++) {
+              if (G[c][d][p]) { lastM = p; cntM++; }
+            }
+            if (cntM > 0 && lastM + 1 > cntM) {
+              v += (lastM + 1 - cntM) * wMornGap;
+            }
+          }
           for (let p = 0; p < P; p++) {
             const x = G[c][d][p];
             if (!x) continue;
-            if (SM[x.s].m && p > 3) v += W.mA;
-            if (x.s === 'TD' && (p === 3 || p === 6)) v += W.td;
+            if (wMainWish > 0 && SM[x.s].m && p > 3) v += wMainWish * 0.14;
+            if (wPeLast > 0 && x.s === 'TD' && (p === 3 || p === 6)) v += wPeLast * 0.22;
+            if (wLight12 > 0 && clsObj && clsObj.g <= 2 && p >= 4) v += wLight12 * 0.18;
             n[x.s] = (n[x.s] || 0) + 1;
-            if (n[x.s] > (x.s === 'TV' ? 2 : 1)) v += W.rep;
+            if (wNoRep > 0 && n[x.s] > (x.s === 'TV' ? 2 : 1)) v += wNoRep * 0.3;
           }
           return v;
         };
@@ -532,14 +720,14 @@
             ks.add(ix(z.q, d, p));
             tq.add(z.q * 5 + d);
           });
-          ks.forEach(k => { if (cnt[k] > 1) s += H * (cnt[k] - 1); });
+          ks.forEach(k => { if (cnt[k] > 1) s += wClash * (cnt[k] - 1); });
           [[d1, p1], [d2, p2]].forEach(([d, p]) => {
             const z = G[c][d][p];
             const w = ss(z, d, p);
-            if (w === 'U') s += H;
-            if (w === 'P') s -= W.wish;
+            if (w === 'U') s += wBusy;
+            if (w === 'P') s -= wMainWish * 0.11;
           });
-          tq.forEach(k => { s += gaps(Math.floor(k / 5), k % 5) * W.gap; });
+          tq.forEach(k => { s += gaps(Math.floor(k / 5), k % 5); });
           new Set([d1, d2]).forEach(d => s += cday(c, d));
           return s;
         };
@@ -573,7 +761,7 @@
         }
 
         let tot = 0;
-        for (let i = 0; i < cnt.length; i++) if (cnt[i] > 1) tot += H * (cnt[i] - 1);
+        for (let i = 0; i < cnt.length; i++) if (cnt[i] > 1) tot += wClash * (cnt[i] - 1);
         for (const c in G) {
           for (let d = 0; d < 5; d++) {
             tot += cday(c, d);
@@ -581,13 +769,13 @@
               const x = G[c][d][p];
               if (x) {
                 const w = ss(x, d, p);
-                if (w === 'U') tot += H;
-                if (w === 'P') tot -= W.wish;
+                if (w === 'U') tot += wBusy;
+                if (w === 'P') tot -= wMainWish * 0.11;
               }
             }
           }
         }
-        for (let q = 0; q < nT; q++) for (let d = 0; d < 5; d++) tot += gaps(q, d) * W.gap;
+        for (let q = 0; q < nT; q++) for (let d = 0; d < 5; d++) tot += gaps(q, d);
         if (!best || tot < best.tot) best = { tot, G };
       }
 
@@ -601,7 +789,7 @@
     }
 
     // =========================================================================
-    // 3. KHỞI TẠO & CHUẨN HÓA DỮ LIỆU (CHUYÊN NGÀNH HÓA GVCN & CÓ SẴN LỊCH DẠY)
+    // 3. KHỞI TẠO & CHUẨN HÓA DỮ LIỆU
     // =========================================================================
     function seed() {
       const H = 'Nguyễn,Trần,Lê,Phạm,Hoàng,Huỳnh,Phan,Vũ,Võ,Đặng'.split(',');
@@ -632,13 +820,11 @@
         approvedPref: []
       });
 
-      // 10 lớp (1A1..5A2) & 10 GVCN (gv01..gv10) phân hóa đúng chuyên ngành, không dạy lan man
       for (let g = 1; g <= 5; g++) {
         for (let k = 1; k <= 2; k++) {
           const id = g + 'A' + k;
           classes.push({ id, name: id, g });
           if (g <= 3) {
-            // GVCN Khối 1-3: Môn nền tảng + Tự nhiên & Xã hội của lớp chủ nhiệm (18 tiết/tuần)
             teachers.push(mk({
               id: 'T' + id,
               subjects: [...HR_123],
@@ -649,7 +835,6 @@
               specNote: 'GVCN nền tảng & TNXH'
             }));
           } else if (k === 1) {
-            // GVCN Khối 4-5 lớp A1: Môn nền tảng + Chuyên ngành Khoa học (dạy Khoa học 2 lớp cùng khối = 20 tiết/tuần)
             teachers.push(mk({
               id: 'T' + id,
               subjects: [...HR_BASE, 'KH'],
@@ -660,7 +845,6 @@
               specNote: 'GVCN chuyên ngành Khoa học'
             }));
           } else {
-            // GVCN Khối 4-5 lớp A2: Môn nền tảng + Chuyên ngành Lịch sử & Địa lí (dạy LS&ĐL 2 lớp cùng khối = 20 tiết/tuần)
             teachers.push(mk({
               id: 'T' + id,
               subjects: [...HR_BASE, 'LSDL'],
@@ -674,7 +858,6 @@
         }
       }
 
-      // 7 GV bộ môn chuyên biệt (gv11..gv17) với số tiết tối thiểu phù hợp định mức
       [
         ['TA',  2, [3, 4, 5],       10, 'GV chuyên Tiếng Anh'],
         ['TIN', 1, [3, 4, 5],       10, 'GV chuyên Tin học & Công nghệ'],
@@ -694,19 +877,21 @@
         ],
         classes,
         teachers,
+        rules: JSON.parse(JSON.stringify(DEFAULT_RULES)),
+        subPer: {},
         draft: {},
         official: {},
         ver: [],
         open: true,
         over: {},
-        sub: { at: now(), autoInit: true }, // Có sẵn bản Dự thảo chờ Hiệu trưởng xem/phê duyệt
+        sub: { at: now(), autoInit: true },
         ret: null,
         chg: [],
-        draftFb: [], // Danh sách góp ý TKB dự kiến từ giáo viên gửi Giáo vụ
+        draftFb: [],
+        msgs: [], // Tin nhắn liên hệ trực tiếp giữa Giáo vụ/Hiệu trưởng và GVCN từng lớp
         ban: []
       };
 
-      // Tự động tạo sẵn Bản Chính thức mẫu v1.0 và Bản Dự thảo TKB dự kiến (đều đủ 264/264 tiết)
       const initSc = build(st).sc;
       st.official = JSON.parse(JSON.stringify(initSc));
       st.draft = JSON.parse(JSON.stringify(initSc));
@@ -724,11 +909,23 @@
       }
       s.chg = s.chg || [];
       s.draftFb = s.draftFb || [];
+      s.msgs = s.msgs || [];
       s.ban = s.ban || [];
       s.over = s.over || {};
+      s.subPer = s.subPer || {};
       s.ver = s.ver || [];
       s.draft = s.draft || {};
       s.official = s.official || {};
+      if (!Array.isArray(s.rules) || !s.rules.length) {
+        s.rules = JSON.parse(JSON.stringify(DEFAULT_RULES));
+      } else {
+        // Đảm bảo bổ sung đủ các quy tắc mới nếu dữ liệu cũ thiếu
+        DEFAULT_RULES.forEach((dr, idx) => {
+          if (!s.rules.some(r => r.id === dr.id)) {
+            s.rules.splice(Math.min(idx, s.rules.length), 0, { ...dr });
+          }
+        });
+      }
       s.teachers.forEach(t => {
         t.wish = t.wish || {};
         t.pref = t.pref || [];
@@ -741,7 +938,6 @@
         t.wishAdminNote = t.wishAdminNote || '';
         t.wishSentAt = t.wishSentAt || '';
       });
-      // Đảm bảo lúc nào cũng có sẵn lịch dạy ở cả Bản Chính thức và Bản Dự thảo
       if (!Object.keys(s.official).length || !Object.keys(s.draft).length) {
         const initSc = build(s).sc;
         if (!Object.keys(s.official).length) {
@@ -767,10 +963,13 @@
     let base = null;
     let cu = null;
     let page = 'home';
-    let view = 'DRAFT'; // Mặc định hiển thị TKB Dự kiến (Bản Dự thảo) để giáo viên xem trước và góp ý
+    let view = 'DRAFT';
     let sel = null;
     let ed = null;
     let wt = null;
+    let selCls = S.classes[0]?.id || null;
+    let delClsStep = null; // Bảo vệ xóa lớp 2 bước (lưu id lớp đang yêu cầu xác nhận tên)
+    let confirmReset = false;
     let tv = { m: 'C', c: null, t: null };
     let ACT = [];
     let rejBoxId = null;
@@ -784,6 +983,8 @@
     const users = () => [...S.staff, ...S.teachers.map(t => ({ id: t.id, u: t.u, p: t.p, name: t.name, role: 'T' }))];
     const unRes = c => !c.fin && Object.values(c.resp).includes('REJ');
     const myPend = () => S.chg.filter(c => !c.fin && c.tids.includes(cu.id) && c.resp[cu.id] === 'P').length;
+    const myUnreadMsgs = () => S.msgs.filter(m => m.tid === cu.id && !m.reply).length;
+    const unreadTeacherReplies = () => S.msgs.filter(m => m.reply && !m.seenByAdmin).length;
     const pendWishCount = () => S.teachers.filter(t => t.wishStatus === 'PENDING').length;
     const apprWishCount = () => S.teachers.filter(t => t.wishStatus === 'APPROVED').length;
     const pendDraftFbCount = () => S.draftFb.filter(f => !f.done).length;
@@ -791,7 +992,7 @@
       const ld = assign().load;
       return S.teachers.filter(t => ld[t.id] < getMinL(t));
     };
-    // Tính tổng số nhiệm vụ cần Hiệu trưởng phê duyệt
+
     function getPrincipalTasks() {
       const tasks = [];
       if (S.sub) {
@@ -804,26 +1005,36 @@
     }
     const principalTaskCount = () => getPrincipalTasks().length;
 
-    // Hiển thị thông báo nổi (Toast)
     function say(m, t) {
       const e = $('#fx');
       e.innerHTML = `<div class="fx" style="background:${t === 'e' ? '#b3261e' : t === 'w' ? '#9a5b00' : '#146c43'}">${esc(m)}</div>`;
       clearTimeout(say.h);
-      say.h = setTimeout(() => { e.innerHTML = ''; }, 5200);
+      say.h = setTimeout(() => { e.innerHTML = ''; }, 5600);
     }
 
-    // Các hàm tiện ích hiển thị môn học và gợi ý xử lý
     const vis = s => SUB.filter(x => s.includes(x.id) && x.id !== 'CC' && x.id !== 'SHL');
     const chips = s => vis(s).map(x => `<span class="chip">${x.s}</span>`).join('');
     const act = f => { ACT.push(f); return ACT.length - 1; };
+
+    // Hiển thị các gợi ý xử lý xung đột, đánh dấu rõ phương án ƯU TIÊN ÁP DỤNG (tiện nhất cho GV yêu cầu)
+    // và thông báo cho giáo viên còn lại
     const sug = l => {
       const m = l.filter(s => !S.ban.includes(s.t));
-      return m.length
-        ? m.map(s => `<div class="sg">💡 ${esc(s.t)} ${s.f ? `<button class="sm pr" onclick="ACT[${act(() => s.nv ? s.f() : applyChg(s.t, s.f))}]()">${s.nv ? 'Mở' : 'Áp dụng'}</button>` : ''}</div>`).join('')
-        : '<div class="sg">💡 Không còn gợi ý nào khác: hãy chỉnh tay ở mục Thời khóa biểu hoặc cấp thêm giáo viên.</div>';
+      if (!m.length) {
+        return '<div class="sg">💡 Không còn gợi ý nào khác: hãy chỉnh tay ở mục Thời khóa biểu hoặc cấp thêm giáo viên.</div>';
+      }
+      return m.map((s, idx) => {
+        const isBest = idx === 0 && s.f && !s.nv;
+        return `<div class="sg ${isBest ? 'best' : ''}">
+          ${isBest ? `<div style="margin-bottom:4px"><span class="tag ok">⭐ Ưu tiên áp dụng${s.reqName ? ' — Tiện nhất cho GV yêu cầu: ' + esc(s.reqName) : ''}</span></div>` : ''}
+          <div>💡 ${esc(s.t)}</div>
+          ${s.whyBest ? `<div class="okc" style="font-size:12px;margin-top:3px">✔ Lý do ưu tiên: ${esc(s.whyBest)}</div>` : ''}
+          ${s.otherNames && s.otherNames.length ? `<div class="mu" style="font-size:12px;margin-top:2px">🔔 Hệ thống sẽ tự động gửi thông báo cho giáo viên còn lại: <b>${esc(s.otherNames.join(', '))}</b></div>` : ''}
+          ${s.f ? `<div style="margin-top:6px"><button class="sm ${isBest ? 'okb' : 'pr'}" onclick="ACT[${act(() => s.nv ? s.f() : applyChg(s.t, s.f, s.reqId, s.otherIds))}]()">${s.nv ? 'Mở' : isBest ? '⭐ Áp dụng phương án ưu tiên & báo GV còn lại' : 'Áp dụng phương án này'}</button></div>` : ''}
+        </div>`;
+      }).join('');
     };
 
-    // Kiểm tra các môn/lớp còn thiếu giáo viên
     const problems = () => assign().filter(a => !a.t && CM(a.c));
 
     function pgroups() {
@@ -844,10 +1055,9 @@
         ? `Lớp ${a.c} chưa có giáo viên chủ nhiệm nên ${g.k} môn chưa có người dạy`
         : HX.includes(a.s)
           ? `Lớp ${a.c}: GVCN chưa được phân môn Hoạt động trải nghiệm (gồm Chào cờ, Sinh hoạt lớp)`
-          : `Lớp ${a.c} chưa có giáo viên dạy ${SM[a.s].n} (${a.n} tiết/tuần): chưa ai đủ điều kiện hoặc còn giờ dạy (tối đa ${DEF_MAXL} tiết/tuần)`;
+          : `Lớp ${a.c} chưa có giáo viên dạy ${SM[a.s].n} (${a.n} tiết/tuần): chưa ai đủ điều kiện hoặc còn giờ dạy`;
     };
 
-    // Kiểm tra xung đột trùng tiết giáo viên hoặc vi phạm buổi báo bận đã duyệt
     function conflicts(sc) {
       const o = [], m = {};
       for (const k in sc) {
@@ -855,22 +1065,31 @@
         if (!t || !CM(c)) continue;
         (m[x.t + '_' + d + '_' + p] = m[x.t + '_' + d + '_' + p] || []).push(k);
         if (effWish(t)[d + '_' + (p < 4 ? 0 : 1)] === 'U') {
-          o.push({ ty: 'busy', ks: [k], msg: `${t.name} báo bận (đã duyệt) ${D[d]} buổi ${p < 4 ? 'sáng' : 'chiều'} nhưng đang dạy lớp ${c}` });
+          o.push({
+            ty: 'busy',
+            ks: [k],
+            reqTid: t.id, // Giáo viên yêu cầu nghỉ/báo bận
+            msg: `${t.name} báo bận (đã duyệt) ${D[d]} buổi ${p < 4 ? 'sáng' : 'chiều'} nhưng đang dạy lớp ${c}`
+          });
         }
       }
       for (const q in m) {
         if (m[q].length > 1) {
           const [i, d, p] = q.split('_');
-          o.push({ ty: 'clash', ks: m[q], msg: `${T(i).name} bị trùng lớp ${m[q].map(k => k.split('_')[0]).join(' & ')} (${D[d]}, tiết ${+p + 1})` });
+          o.push({
+            ty: 'clash',
+            ks: m[q],
+            reqTid: i,
+            msg: `${T(i).name} bị trùng lớp ${m[q].map(k => k.split('_')[0]).join(' & ')} (${D[d]}, tiết ${+p + 1})`
+          });
         }
       }
       return o;
     }
 
-    // Thống kê số tiết đã xếp, tiết trống lớp và tiết trống ngắt quãng của giáo viên
     function stat(sc) {
       let req = 0, placed = 0;
-      S.classes.forEach(c => SUB.forEach(s => { req += s.per[c.g - 1]; }));
+      S.classes.forEach(c => SUB.forEach(s => { req += getSubPer(s, c.g - 1); }));
       for (const k in sc) if (CM(k.split('_')[0])) placed++;
       return { req, placed };
     }
@@ -881,6 +1100,18 @@
         for (let d = 0; d < 5; d++) {
           let m = -1, n = 0;
           for (let p = 0; p < P; p++) if (sc[c.id + '_' + d + '_' + p]) { m = p; n++; }
+          if (n) g += m + 1 - n;
+        }
+      });
+      return g;
+    }
+
+    function cmorngaps(sc) {
+      let g = 0;
+      S.classes.forEach(c => {
+        for (let d = 0; d < 5; d++) {
+          let m = -1, n = 0;
+          for (let p = 0; p < 4; p++) if (sc[c.id + '_' + d + '_' + p]) { m = p; n++; }
           if (n) g += m + 1 - n;
         }
       });
@@ -920,10 +1151,10 @@
       draw();
       say(
         cf
-          ? `AI đã xếp xong, còn ${cf} xung đột. Xem gợi ý bên dưới.`
+          ? `AI đã xếp xong theo thứ tự ưu tiên bạn chọn, còn ${cf} xung đột. Xem phương án ưu tiên bên dưới.`
           : b.un.length
             ? 'AI đã xếp phần có giáo viên. Hãy xử lý mục "Thiếu giáo viên".'
-            : 'AI đã xếp đủ tất cả các tiết vào Bản Dự thảo, không xung đột.',
+            : 'AI đã xếp đủ tất cả các tiết vào Bản Dự thảo theo đúng thứ tự ưu tiên, 0 xung đột!',
         cf || b.un.length ? 'w' : 's'
       );
     }
@@ -961,7 +1192,8 @@
       for (const id in p.t) { const t = T(id); if (t) Object.assign(t, p.t[id]); }
     }
 
-    function applyChg(text, fn) {
+    // Áp dụng phương án giải quyết xung đột: ưu tiên đáp ứng GV yêu cầu & gửi thông báo cho các GV còn lại
+    function applyChg(text, fn, reqId = null, explicitOthers = null) {
       const a = snap();
       fn();
       const p = diff(a, snap());
@@ -969,26 +1201,36 @@
       for (const k in p.d) [p.d[k], S.draft[k]].forEach(x => x && x.t && ids.add(x.t));
       for (const k in p.o) [p.o[k], S.over[k]].forEach(x => x && ids.add(x));
       for (const id in p.t) ids.add(id);
-      const tids = [...ids].filter(T);
+      if (Array.isArray(explicitOthers)) explicitOthers.forEach(id => id && ids.add(id));
+
+      const allAffected = [...ids].filter(T);
+      // Giáo viên còn lại (những người bị điều chỉnh theo phương án giải quyết xung đột cho GV yêu cầu)
+      const otherTeachers = reqId ? allAffected.filter(id => id !== reqId) : allAffected;
+      const notifyIds = otherTeachers.length ? otherTeachers : allAffected;
+
       S.chg.unshift({
         id: 'C' + Date.now(),
         at: now(),
         by: cu.name,
         text,
-        tids,
+        reqId,
+        tids: notifyIds,
         patch: p,
-        resp: Object.fromEntries(tids.map(t => [t, 'P'])),
+        resp: Object.fromEntries(notifyIds.map(t => [t, 'P'])),
         rs: {},
-        fin: null,
+        fin: notifyIds.length ? null : 'OK',
         reply: ''
       });
       S.sub = null;
       save();
       draw();
+      const reqTeacher = reqId ? T(reqId) : null;
       say(
-        tids.length
-          ? `Đã áp dụng và gửi thông báo cho ${tids.length} giáo viên liên quan: ${tids.map(t => T(t).name).join(', ')}.`
-          : 'Đã áp dụng.',
+        reqTeacher && otherTeachers.length
+          ? `Đã ưu tiên áp dụng phương án tiện nhất cho ${reqTeacher.name} và gửi thông báo cho giáo viên còn lại: ${otherTeachers.map(t => T(t).name).join(', ')}.`
+          : notifyIds.length
+            ? `Đã áp dụng và gửi thông báo cho ${notifyIds.length} giáo viên liên quan: ${notifyIds.map(t => T(t).name).join(', ')}.`
+            : 'Đã áp dụng phương án.',
         's'
       );
     }
@@ -1031,34 +1273,84 @@
 
     const free = (t, d, p) => !T(t) || (effWish(T(t))[d + '_' + (p < 4 ? 0 : 1)] !== 'U' && !S.classes.some(c => S.draft[c.id + '_' + d + '_' + p]?.t === t));
 
-    function moveSug(k) {
+    // Đánh giá mức độ tiện lợi cho giáo viên yêu cầu (reqTid)
+    function scoreConvenienceForReq(reqTid, d2, p2, subjId) {
+      const t = T(reqTid);
+      if (!t) return { score: 0, reason: '' };
+      let score = 0;
+      const reasons = [];
+      const w = effWish(t)[d2 + '_' + (p2 < 4 ? 0 : 1)];
+      if (w === 'P') {
+        score += 35;
+        reasons.push(`trùng buổi ${D[d2]} ${p2 < 4 ? 'sáng' : 'chiều'} GV đã đăng ký ★ muốn dạy`);
+      }
+      // Kiểm tra xem có liền tiết với tiết dạy khác của GV yêu cầu trong cùng buổi không
+      const sessStart = p2 < 4 ? 0 : 4;
+      const sessEnd = p2 < 4 ? 3 : 6;
+      let hasAdjacent = false;
+      let hasSameSession = false;
+      for (let p = sessStart; p <= sessEnd; p++) {
+        if (p === p2) continue;
+        if (S.classes.some(c => S.draft[c.id + '_' + d2 + '_' + p]?.t === reqTid)) {
+          hasSameSession = true;
+          if (Math.abs(p - p2) === 1) hasAdjacent = true;
+        }
+      }
+      if (hasAdjacent) {
+        score += 25;
+        reasons.push('xếp liền tiết trong buổi, không tạo tiết trống cho GV');
+      } else if (!hasSameSession) {
+        score += 10;
+        reasons.push('khung giờ thoáng, không gây ngắt quãng tiết dạy');
+      }
+      if (SM[subjId]?.m && p2 < 4) {
+        score += 12;
+        reasons.push('giữ môn chính vào buổi sáng');
+      }
+      return {
+        score,
+        reason: reasons.length ? reasons.join(', ') : 'giải quyết triệt để xung đột cho giáo viên yêu cầu'
+      };
+    }
+
+    function moveSug(k, reqTid) {
       const [c, d, p] = k.split('_');
       const x = S.draft[k];
       const L = [];
       if (x.l) return [{ t: `Tiết ${SM[x.s].s} của lớp ${c} là tiết cố định, hãy kiểm tra phân công giáo viên chủ nhiệm.` }];
+      const reqT = T(reqTid || x.t);
       for (let d2 = 0; d2 < 5; d2++) {
         for (let p2 = 0; p2 < P; p2++) {
           if (d2 == d && p2 == p) continue;
           const k2 = c + '_' + d2 + '_' + p2;
           const y = S.draft[k2];
           if (!y || y.l || y.t === x.t || !free(x.t, d2, p2) || !free(y.t, d, p)) continue;
+          const conv = scoreConvenienceForReq(reqT?.id, d2, p2, x.s);
+          const otherT = T(y.t);
           L.push({
-            v: (SM[x.s].m ? (p2 < 4 ? 10 : -10) : 0) + (SM[y.s].m ? (p < 4 ? 10 : -10) : 0),
-            k2, d2, p2, y
+            v: conv.score + (SM[y.s].m ? (p < 4 ? 8 : -8) : 0),
+            k2, d2, p2, y, conv, otherT
           });
         }
       }
       L.sort((a, b) => b.v - a.v);
       return L.slice(0, 2).map(o => ({
-        t: `Đổi chỗ tiết ${SM[x.s].s} (${D[d]} T${+p + 1}) với tiết ${SM[o.y.s].s} (${D[o.d2]} T${o.p2 + 1}) của lớp ${c}: cả hai giáo viên đều rảnh ở khung giờ mới, lớp không phát sinh tiết trống`,
+        v: o.v,
+        reqId: reqT?.id || null,
+        reqName: reqT?.name || '',
+        otherIds: o.otherT && o.otherT.id !== reqT?.id ? [o.otherT.id] : [],
+        otherNames: o.otherT && o.otherT.id !== reqT?.id ? [o.otherT.name] : [],
+        whyBest: o.conv.reason,
+        t: `Đổi chỗ tiết ${SM[x.s].s} (${D[d]} T${+p + 1} của ${T(x.t)?.name}) với tiết ${SM[o.y.s].s} (${D[o.d2]} T${o.p2 + 1} của ${o.otherT?.name}) tại lớp ${c}`,
         f: () => { S.draft[k] = o.y; S.draft[o.k2] = x; }
       }));
     }
 
-    function altSug(k, ld) {
+    function altSug(k, ld, reqTid) {
       const [c] = k.split('_');
       const x = S.draft[k];
       if (x.l) return [];
+      const reqT = T(reqTid || x.t);
       const g = CM(c).g;
       const ks = Object.keys(S.draft).filter(q => q.startsWith(c + '_') && S.draft[q].s === x.s);
       return S.teachers
@@ -1075,6 +1367,12 @@
         )
         .slice(0, 1)
         .map(t => ({
+          v: 20,
+          reqId: reqT?.id || null,
+          reqName: reqT?.name || '',
+          otherIds: [t.id],
+          otherNames: [t.name],
+          whyBest: `giải phóng hoàn toàn khung giờ bận cho ${reqT?.name || 'GV yêu cầu'}, chuyển sang ${t.name} đang rảnh`,
           t: `Giao môn ${SM[x.s].n} lớp ${c} cho ${t.name} (đủ điều kiện, rảnh ở mọi tiết của lớp này)`,
           f: () => {
             S.over[c + '_' + x.s] = t.id;
@@ -1085,9 +1383,11 @@
 
     function cfSug(cf, ld) {
       const L = [];
-      cf.ks.forEach(k => L.push(...moveSug(k).slice(0, cf.ty === 'clash' ? 1 : 2), ...altSug(k, ld)));
+      cf.ks.forEach(k => L.push(...moveSug(k, cf.reqTid), ...altSug(k, ld, cf.reqTid)));
+      // Sắp xếp đưa phương án tiện nhất cho giáo viên yêu cầu lên vị trí đầu tiên (⭐ Ưu tiên áp dụng)
+      L.sort((a, b) => (b.v || 0) - (a.v || 0));
       if (cf.ty === 'busy') {
-        L.push({ t: 'Hoặc trao đổi trực tiếp để giáo viên bỏ ô báo bận (giáo viên tự chỉnh khi đợt đăng ký được mở lại).' });
+        L.push({ t: 'Hoặc trao đổi trực tiếp để giáo viên điều chỉnh lại buổi báo bận (Giáo vụ có thể đăng nhập tài khoản GV để hỗ trợ).' });
       }
       return L.length ? L.slice(0, 4) : [{ t: 'Không có khung giờ nào hợp lệ để dời. Hãy giao môn này cho giáo viên khác hoặc đề nghị giáo viên giảm buổi bận.' }];
     }
@@ -1111,21 +1411,41 @@
       if (g.hrNo) {
         L.push({ t: `Cấp tài khoản giáo viên chủ nhiệm mới cho lớp ${c.name}`, nv: 1, f: () => go('gv') });
         S.teachers.filter(t => !t.cls && ld[t.id] + 18 <= getMaxL(t)).sort(by).slice(0, 2).forEach(t =>
-          L.push({ t: `Gán ${t.name} làm GVCN lớp ${c.name} (hiện ${ld[t.id]}/${getMinL(t)}–${getMaxL(t)} tiết/tuần)`, f: () => { t.cls = c.id; add(t, HR_123, c.g); } })
+          L.push({
+            t: `Gán ${t.name} làm GVCN lớp ${c.name} (hiện ${ld[t.id]}/${getMinL(t)}–${getMaxL(t)} tiết/tuần)`,
+            otherIds: [t.id],
+            otherNames: [t.name],
+            f: () => { t.cls = c.id; add(t, HR_123, c.g); }
+          })
         );
       } else if (HX.includes(a.s)) {
         if (h) {
-          L.push({ t: `Giao cho GVCN ${h.name} dạy Hoạt động trải nghiệm (gồm Chào cờ, Sinh hoạt lớp) của lớp ${c.name}`, f: () => add(h, HX, c.g) });
+          L.push({
+            t: `Giao cho GVCN ${h.name} dạy Hoạt động trải nghiệm (gồm Chào cờ, Sinh hoạt lớp) của lớp ${c.name}`,
+            otherIds: [h.id],
+            otherNames: [h.name],
+            f: () => add(h, HX, c.g)
+          });
         }
       } else {
         if (SM[a.s].hr && h && ld[h.id] + a.n <= getMaxL(h)) {
-          L.push({ t: `Cho GVCN ${h.name} dạy môn ${SM[a.s].n} lớp ${c.name}`, f: () => add(h, [a.s], c.g) });
+          L.push({
+            t: `Cho GVCN ${h.name} dạy môn ${SM[a.s].n} lớp ${c.name}`,
+            otherIds: [h.id],
+            otherNames: [h.name],
+            f: () => add(h, [a.s], c.g)
+          });
         }
         const pool = S.teachers
           .filter(t => t.subjects.includes(a.s) && !t.cls && ld[t.id] + a.n <= getMaxL(t))
           .sort(by)
           .slice(0, 2);
-        pool.forEach(t => L.push({ t: `Cho ${t.name} dạy thêm khối ${c.g} môn ${SM[a.s].n} (hiện ${ld[t.id]}/${getMinL(t)}–${getMaxL(t)} tiết/tuần)`, f: () => add(t, [a.s], c.g) }));
+        pool.forEach(t => L.push({
+          t: `Cho ${t.name} dạy thêm khối ${c.g} môn ${SM[a.s].n} (hiện ${ld[t.id]}/${getMinL(t)}–${getMaxL(t)} tiết/tuần)`,
+          otherIds: [t.id],
+          otherNames: [t.name],
+          f: () => add(t, [a.s], c.g)
+        }));
         if (!pool.length) {
           L.push({ t: `Chưa giáo viên bộ môn nào còn đủ giờ dạy môn ${SM[a.s].n}. Hãy cấp tài khoản giáo viên mới.`, nv: 1, f: () => go('gv') });
         }
@@ -1135,8 +1455,90 @@
     }
 
     // =========================================================================
-    // 5. LƯỚI ĐĂNG KÝ, DUYỆT NGUYỆN VỌNG & GÓP Ý TKB DỰ KIẾN
+    // 4. QUẢN LÝ THỨ TỰ ƯU TIÊN XẾP LỊCH & LƯU SỐ TIẾT MÔN HỌC
     // =========================================================================
+    function moveRule(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= S.rules.length) return;
+      const tmp = S.rules[idx];
+      S.rules[idx] = S.rules[target];
+      S.rules[target] = tmp;
+      save();
+      draw();
+      say(`Đã cập nhật thứ tự ưu tiên #${target + 1}: "${tmp.name}".`, 's');
+    }
+
+    function toggleRule(idx) {
+      S.rules[idx].enabled = !S.rules[idx].enabled;
+      save();
+      draw();
+    }
+
+    function resetRules() {
+      S.rules = JSON.parse(JSON.stringify(DEFAULT_RULES));
+      save();
+      draw();
+      say('Đã khôi phục thứ tự ưu tiên mặc định (mục #2: Không để lớp trống tiết vào buổi sáng).', 's');
+    }
+
+    function saveSubPeriods() {
+      const next = {};
+      SUB.forEach(s => {
+        next[s.id] = [0, 1, 2, 3, 4].map(gIdx => {
+          const el = $('#sp_' + s.id + '_' + gIdx);
+          return el ? Math.max(0, Math.min(15, Number(el.value) || 0)) : getSubPer(s, gIdx);
+        });
+      });
+      S.subPer = next;
+      S.sub = null;
+      save();
+      draw();
+      say('Đã lưu định mức số tiết mỗi tuần cho các môn học theo từng khối!', 's');
+    }
+
+    // =========================================================================
+    // 5. LIÊN HỆ GIÁO VIÊN TỪ LỚP HỌC, NGUYỆN VỌNG & GÓP Ý TKB DỰ KIẾN
+    // =========================================================================
+    function sendClassContact(clsId, tid) {
+      const c = CM(clsId);
+      const t = T(tid);
+      const inp = $('#cls_msg_txt');
+      const text = inp ? inp.value.trim() : '';
+      if (!t) return say('Lớp này chưa có giáo viên chủ nhiệm để liên hệ.', 'e');
+      if (!text) return say('Hãy nhập nội dung tin nhắn liên hệ giáo viên.', 'e');
+      S.msgs.unshift({
+        id: 'M' + Date.now(),
+        clsId: c.id,
+        clsName: c.name,
+        tid: t.id,
+        tname: t.name,
+        fromName: cu.name,
+        fromRole: R[rl()].n,
+        at: now(),
+        text,
+        reply: '',
+        replyAt: '',
+        seenByAdmin: true
+      });
+      save();
+      draw();
+      say(`Đã gửi tin nhắn liên hệ tới ${t.name} (GVCN lớp ${c.name})!`, 's');
+    }
+
+    function replyClassContact(msgId) {
+      const m = S.msgs.find(x => x.id === msgId);
+      if (!m) return;
+      const inp = $('#mrep_' + msgId);
+      const rep = inp ? inp.value.trim() : '';
+      if (!rep) return say('Hãy nhập nội dung phản hồi trước khi gửi.', 'e');
+      m.reply = rep;
+      m.replyAt = now();
+      m.seenByAdmin = false;
+      save();
+      draw();
+      say('Đã gửi phản hồi lại cho ' + m.fromRole + '!', 's');
+    }
+
     function sendDraftFeedback() {
       const inp = $('#dfb_txt');
       const msg = inp ? inp.value.trim() : '';
@@ -1291,7 +1693,7 @@
     };
 
     // =========================================================================
-    // 6. XUẤT / NHẬP FILE DỮ LIỆU JSON & KHÔI PHỤC MẶC ĐỊNH
+    // 6. XUẤT / NHẬP FILE DỮ LIỆU & KHÔI PHỤC MẶC ĐỊNH (KHÔNG DÙNG confirm/alert)
     // =========================================================================
     function exportData() {
       const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
@@ -1321,10 +1723,10 @@
       r.readAsText(f);
     }
 
-    function resetAll(silent) {
-      if (!silent && !confirm('Khôi phục toàn bộ dữ liệu về mặc định ban đầu?')) return;
+    function resetAll() {
       localStorage.removeItem('tkb3');
       S = seed();
+      confirmReset = false;
       save();
       draw();
       say('Đã khôi phục dữ liệu mặc định (kèm sẵn TKB Chính thức v1.0 & TKB Dự thảo).', 's');
@@ -1362,8 +1764,8 @@
         if (rl() === 'A' && pend > 0) {
           ex += `<div class="box i">Có <b>${pend}</b> giáo viên đã gửi nguyện vọng đang chờ bạn duyệt. <button class="sm pr" onclick="go('wish')">Duyệt ngay</button></div>`;
         }
-        if (rl() === 'A' && pendDraftFbCount() > 0) {
-          ex += `<div class="box i">Có <b>${pendDraftFbCount()}</b> góp ý mới từ giáo viên về TKB Dự kiến. <button class="sm pr" onclick="go('fb')">Xem & phản hồi</button></div>`;
+        if (rl() === 'A' && (pendDraftFbCount() > 0 || unreadTeacherReplies() > 0)) {
+          ex += `<div class="box i">Có <b>${pendDraftFbCount() + unreadTeacherReplies()}</b> góp ý / phản hồi mới từ giáo viên. <button class="sm pr" onclick="go('fb')">Xem & phản hồi</button></div>`;
         }
         if (rl() === 'A' && underL.length > 0) {
           ex += `<div class="box w">Lưu ý: có <b>${underL.length}</b> giáo viên chưa đạt số tiết tối thiểu/tuần (${underL.map(t => `${t.name}: ${A0.load[t.id]}/${getMinL(t)} tiết`).join(', ')}).</div>`;
@@ -1374,8 +1776,8 @@
         if (rl() === 'A' && S.chg.some(unRes)) {
           ex += `<div class="box w">Có giáo viên từ chối thay đổi lịch, cần bạn phản hồi. <button class="sm" onclick="go('fb')">Xem ngay</button></div>`;
         }
-        if (rl() === 'T' && myPend()) {
-          ex += `<div class="box w">Bạn có ${myPend()} thông báo thay đổi lịch cần phản hồi. <button class="sm" onclick="go('inbox')">Xem ngay</button></div>`;
+        if (rl() === 'T' && (myPend() > 0 || myUnreadMsgs() > 0)) {
+          ex += `<div class="box w">Bạn có ${myPend() + myUnreadMsgs()} thông báo / tin nhắn liên hệ mới cần xem. <button class="sm" onclick="go('inbox')">Xem ngay</button></div>`;
         }
         if (rl() === 'P') {
           ex += `<div class="card ov">
@@ -1407,9 +1809,9 @@
         </div>
         <div class="card">
           <h3>Quy trình xếp thời khóa biểu</h3>
-          ${st(!pg.length && !underL.length, 'Giáo vụ', '1. Cấp tài khoản, định mức tiết tối thiểu & phân công chuyên ngành', pg.length ? pg.length + ' vấn đề thiếu giáo viên' : underL.length ? underL.length + ' GV chưa đủ tiết tối thiểu' : 'Mọi lớp, mọi môn đều đã có giáo viên & đủ định mức tối thiểu')}
+          ${st(!pg.length && !underL.length, 'Giáo vụ', '1. Cấp tài khoản, định mức tiết mỗi tuần & phân công chuyên ngành', pg.length ? pg.length + ' vấn đề thiếu giáo viên' : underL.length ? underL.length + ' GV chưa đủ tiết tối thiểu' : 'Mọi lớp, mọi môn đều đã có giáo viên & đủ định mức')}
           ${st(!S.open && pend === 0, 'Giáo viên → Giáo vụ', '2. Giáo viên gửi nguyện vọng & Giáo vụ duyệt', `Đã duyệt: ${appr}/${S.teachers.length} GV · Chờ duyệt: ${pend} GV · Đợt đăng ký ${S.open ? 'đang mở' : 'đã khóa'}`)}
-          ${st(A.placed >= A.req && !cf && !!S.sub, 'Giáo vụ', '3. AI xếp lịch 4 ưu tiên (liền mạch), xử lý xung đột, gửi duyệt', `${A.placed}/${A.req} tiết đã xếp · ${cf} xung đột · tiết trống ngắt quãng GV: ${tgaps(S.draft)} · ${S.sub ? 'đã gửi Hiệu trưởng' : 'chưa gửi duyệt'}`)}
+          ${st(A.placed >= A.req && !cf && !!S.sub, 'Giáo vụ', '3. AI xếp lịch theo thứ tự ưu tiên tự chọn, xử lý xung đột & gửi duyệt', `${A.placed}/${A.req} tiết đã xếp · ${cf} xung đột · tiết trống sáng lớp: ${cmorngaps(S.draft)} · ${S.sub ? 'đã gửi Hiệu trưởng' : 'chưa gửi duyệt'}`)}
           ${st(S.ver.length > 0, 'Hiệu trưởng', '4. Phê duyệt và công bố', S.ver.length ? 'Phiên bản hiện hành: ' + S.ver[0].name : 'Chưa công bố')}
         </div>
         ${rl() === 'A' ? `<div class="card">
@@ -1418,7 +1820,11 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button class="sm" onclick="exportData()">⬇️ Xuất file dữ liệu (.json)</button>
             <label class="sm" style="border:1px solid var(--bd);border-radius:8px;padding:4px 10px;cursor:pointer;background:var(--cd)">⬆️ Nạp file dữ liệu (.json) <input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
-            <button class="sm" onclick="resetAll(false)">🔄 Khôi phục mặc định</button>
+            ${confirmReset
+              ? `<span class="tag er">Xác nhận khôi phục toàn bộ dữ liệu gốc?</span>
+                 <button class="sm erb" onclick="resetAll()">✔ Xác nhận khôi phục</button>
+                 <button class="sm" onclick="confirmReset=false;draw()">Hủy</button>`
+              : `<button class="sm" onclick="confirmReset=true;draw()">🔄 Khôi phục mặc định</button>`}
           </div>
         </div>` : ''}
         ${rl() === 'T' ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1430,51 +1836,56 @@
       gv() {
         const A = assign();
         const can = rl() === 'A';
-        const form = ed ? `<div class="card">
-          <h3>${ed.id ? 'Sửa thông tin tài khoản & định mức tiết' : 'Cấp tài khoản giáo viên mới'}</h3>
+        const form = ed ? `<div class="card" style="border-color:var(--pr)">
+          <h3>${ed.id ? 'Cập nhật thông tin tài khoản & số tiết mỗi tuần' : 'Cấp tài khoản giáo viên mới'}</h3>
           <p>
-            <input placeholder="Họ và tên" value="${esc(ed.name)}" oninput="ed.name=this.value" style="width:210px">
-            <input placeholder="Tên đăng nhập" value="${esc(ed.u)}" oninput="ed.u=this.value" style="width:140px">
-            <input placeholder="Mật khẩu" value="${esc(ed.p)}" oninput="ed.p=this.value" style="width:110px">
-            <select onchange="ed.cls=this.value">
+            <label>Họ tên: <input placeholder="Họ và tên" value="${esc(ed.name)}" oninput="ed.name=this.value" style="width:200px"></label>
+            <label>Tài khoản: <input placeholder="Tên đăng nhập" value="${esc(ed.u)}" oninput="ed.u=this.value" style="width:130px"></label>
+            <label>Mật khẩu: <input placeholder="Mật khẩu" value="${esc(ed.p)}" oninput="ed.p=this.value" style="width:100px"></label>
+            <label>Chủ nhiệm: <select onchange="ed.cls=this.value">
               <option value="">Không chủ nhiệm</option>
               ${S.classes.filter(c => !S.teachers.some(t => t.cls === c.id && t.id !== ed.id)).map(c => `<option value="${c.id}" ${ed.cls === c.id ? 'selected' : ''}>GVCN lớp ${c.name}</option>`).join('')}
-            </select>
+            </select></label>
           </p>
           <p>
-            <label>Số tiết tối thiểu/tuần: <input type="number" min="0" max="30" value="${ed.minL}" oninput="ed.minL=+this.value" style="width:76px"></label> &nbsp;
-            <label>Số tiết tối đa/tuần: <input type="number" min="1" max="35" value="${ed.maxL}" oninput="ed.maxL=+this.value" style="width:76px"></label> &nbsp;
-            <input placeholder="Ghi chú chuyên ngành (VD: GVCN chuyên Khoa học)" value="${esc(ed.specNote || '')}" oninput="ed.specNote=this.value" style="width:260px">
+            <label>Số tiết tối thiểu mỗi tuần: <input id="ed_minL" type="number" min="0" max="35" value="${ed.minL}" oninput="ed.minL=this.value" style="width:80px;font-weight:700"></label> &nbsp;
+            <label>Số tiết tối đa mỗi tuần: <input id="ed_maxL" type="number" min="1" max="40" value="${ed.maxL}" oninput="ed.maxL=this.value" style="width:80px;font-weight:700"></label> &nbsp;
+            <input placeholder="Ghi chú chuyên ngành (VD: GVCN chuyên Khoa học)" value="${esc(ed.specNote || '')}" oninput="ed.specNote=this.value" style="width:250px">
           </p>
           <b>Môn được dạy (đúng chuyên ngành)</b>
           <p>${SUB.filter(s => s.id !== 'CC' && s.id !== 'SHL').map(s => `<label style="margin-right:12px;white-space:nowrap"><input type="checkbox" ${ed.subjects.includes(s.id) ? 'checked' : ''} onchange="tg('subjects','${s.id}')"> ${s.n}</label>`).join(' ')}</p>
           <b>Khối lớp được dạy</b>
           <p>${[1, 2, 3, 4, 5].map(g => `<label style="margin-right:12px"><input type="checkbox" ${ed.grades.includes(g) ? 'checked' : ''} onchange="tg('grades',${g})"> Khối ${g}</label>`).join('')}</p>
-          <button class="pr" onclick="saveT()">Lưu</button>
-          <button onclick="ed=null;draw()">Hủy</button>
-          ${ed.id ? `<button onclick="delT('${ed.id}')" class="er">Xóa tài khoản</button>` : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="pr" onclick="saveT()">💾 Lưu</button>
+            <button onclick="ed=null;draw()">Hủy</button>
+            ${ed.id ? `<button onclick="delT('${ed.id}')" class="er">Xóa tài khoản</button>` : ''}
+          </div>
         </div>` : '';
 
         return `<h2>Tài khoản & phân công giảng dạy</h2>
-        ${can ? `<div class="box i">Mỗi GVCN chỉ dạy các môn nền tảng / đúng chuyên ngành của khối lớp mình phụ trách (không dạy lan man). Mỗi giáo viên có định mức <b>số tiết tối thiểu</b> và <b>số tiết tối đa</b>/tuần.</div>` : '<div class="box w">Chế độ giám sát (chỉ xem). Việc cấp tài khoản và phân công do Giáo vụ thực hiện.</div>'}
+        ${can ? `<div class="box i">Giáo vụ có thể cập nhật <b>số tiết tối thiểu – tối đa mỗi tuần</b> của từng giáo viên rồi bấm <b>Lưu</b>, hoặc bấm <b>Vào TK</b> để đăng nhập trực tiếp vào tài khoản giáo viên đó.</div>` : '<div class="box w">Chế độ giám sát (chỉ xem). Việc cấp tài khoản và phân công do Giáo vụ thực hiện.</div>'}
         ${form}
         <div class="card ov">
           ${can ? '<p><button class="pr" onclick="edit(null)">+ Cấp tài khoản mới</button></p>' : ''}
           <table>
-            <tr><th>Họ tên</th><th>Đăng nhập</th><th>Vai trò & chuyên ngành</th><th>Môn được dạy</th><th>Khối</th><th>Tiết/tuần (Min–Max)</th>${can ? '<th></th>' : ''}</tr>
+            <tr><th>Họ tên</th><th>Đăng nhập</th><th>Vai trò & chuyên ngành</th><th>Môn được dạy</th><th>Khối</th><th>Số tiết/tuần (Min–Max)</th>${can ? '<th>Thao tác</th>' : ''}</tr>
             ${S.teachers.map(t => {
               const ld = A.load[t.id];
               const minL = getMinL(t);
               const maxL = getMaxL(t);
               const low = ld < minL;
               return `<tr>
-                <td>${esc(t.name)}</td>
+                <td><b>${esc(t.name)}</b></td>
                 <td>${esc(t.u)}${can ? ' / ' + esc(t.p) : ''}</td>
                 <td>${t.cls ? 'GVCN ' + t.cls : 'GV bộ môn'}${t.specNote ? `<div class="mu" style="font-size:12px">${esc(t.specNote)}</div>` : ''}</td>
                 <td>${chips(t.subjects)}</td>
                 <td>${t.grades.join(', ')}</td>
                 <td><b class="${low ? 'er' : 'okc'}">${ld}</b> / ${minL}–${maxL}${low ? ' <span class="tag er">Chưa đạt tối thiểu</span>' : ''}</td>
-                ${can ? `<td><button class="sm" onclick="edit('${t.id}')">Sửa</button></td>` : ''}
+                ${can ? `<td style="white-space:nowrap">
+                  <button class="sm" onclick="edit('${t.id}')">Sửa / Số tiết</button>
+                  <button class="sm pr" onclick="asU('${t.id}')">🔑 Vào TK</button>
+                </td>` : ''}
               </tr>`;
             }).join('')}
           </table>
@@ -1483,18 +1894,118 @@
 
       lop() {
         const can = rl() === 'A';
-        return `<h2>Lớp học & môn học</h2>
+        const activeCls = CM(selCls) || S.classes[0];
+        if (activeCls && selCls !== activeCls.id) selCls = activeCls.id;
+        const homeroomT = activeCls ? S.teachers.find(t => t.cls === activeCls.id) : null;
+        const clsMsgs = activeCls ? S.msgs.filter(m => m.clsId === activeCls.id) : [];
+        const A0 = assign();
+
+        return `<h2>Quản lý Lớp học & Định mức Môn học</h2>
         <div class="card">
-          <h3>Lớp học (${S.classes.length})</h3>
-          ${can ? `<p><input id="cn" placeholder="Tên lớp, ví dụ 3A3"> <select id="cg">${[1, 2, 3, 4, 5].map(g => `<option value="${g}">Khối ${g}</option>`).join('')}</select> <button class="pr" onclick="addC()">Thêm lớp</button></p>` : '<span class="tag">Chỉ xem</span>'}
-          ${S.classes.map(c => `<span class="chip">${c.name} · ${esc(S.teachers.find(t => t.cls === c.id)?.name || 'chưa có GVCN')} ${can ? `<a onclick="delC('${c.id}')" style="cursor:pointer" class="er">✕</a>` : ''}</span>`).join(' ')}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <h3 style="margin:0">🏫 Danh sách Lớp học toàn trường (${S.classes.length} lớp)</h3>
+              <p class="mu" style="margin:2px 0 0;font-size:13px">Bấm chọn vào một lớp học để xem thông tin chi tiết và mở ô liên hệ trực tiếp với giáo viên chủ nhiệm lớp đó.</p>
+            </div>
+            ${can ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <input id="cn" placeholder="Tên lớp mới (VD: 3A3)" style="width:165px">
+              <select id="cg">${[1, 2, 3, 4, 5].map(g => `<option value="${g}">Khối ${g}</option>`).join('')}</select>
+              <button class="pr" onclick="addC()">+ Thêm lớp</button>
+            </div>` : '<span class="tag">Chế độ giám sát (Chỉ xem)</span>'}
+          </div>
+
+          <div class="cls-grid">
+            ${S.classes.map(c => {
+              const gv = S.teachers.find(t => t.cls === c.id);
+              const isSel = activeCls && activeCls.id === c.id;
+              const totP = SUB.reduce((acc, s) => acc + getSubPer(s, c.g - 1), 0);
+              return `<div class="cls-card ${isSel ? 'active' : ''}" onclick="selCls='${c.id}';delClsStep=null;draw()">
+                <div class="cls-title">
+                  <span>Lớp ${esc(c.name)}</span>
+                  <span class="tag pr">Khối ${c.g}</span>
+                </div>
+                <div style="font-size:13px;font-weight:600;margin-top:4px">
+                  ${gv ? `👩‍🏫 ${esc(gv.name)}` : '<span class="er">⚠️ Chưa có GVCN</span>'}
+                </div>
+                <div class="mu" style="font-size:12px">
+                  ${gv ? `Tài khoản: <b>${esc(gv.u)}</b> · ${totP} tiết/tuần` : `${totP} tiết/tuần`}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
         </div>
+
+        ${activeCls ? `<div class="card" style="border-color:var(--pr)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:12px">
+            <div>
+              <h3 style="margin:0;font-size:17px">📋 Hồ sơ Lớp ${esc(activeCls.name)} (Khối ${activeCls.g})</h3>
+              <div style="margin-top:4px">
+                ${homeroomT
+                  ? `Giáo viên chủ nhiệm: <b>${esc(homeroomT.name)}</b> · Tài khoản: <span class="tag pr">${esc(homeroomT.u)}</span> · Khối lượng: <b>${A0.load[homeroomT.id]}/${getMinL(homeroomT)}–${getMaxL(homeroomT)}</b> tiết/tuần`
+                  : '<span class="er">Lớp này hiện chưa được gán giáo viên chủ nhiệm.</span>'}
+              </div>
+            </div>
+            ${homeroomT ? `<div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="sm pr" onclick="asU('${homeroomT.id}')">🔑 Đăng nhập tài khoản ${esc(homeroomT.name)}</button>
+              ${can ? `<button class="sm" onclick="go('gv');edit('${homeroomT.id}')">⚙️ Cập nhật số tiết GV này</button>` : ''}
+            </div>` : ''}
+          </div>
+
+          ${homeroomT ? `<div style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--bd)">
+            <h3 style="margin-top:0">✉️ Ô liên hệ với giáo viên tài khoản ${esc(homeroomT.name)} (${esc(homeroomT.u)})</h3>
+            <p class="mu" style="margin:0 0 8px;font-size:13px">Tin nhắn sẽ gửi thẳng vào mục <b>Thông báo</b> của giáo viên ${esc(homeroomT.name)} để trao đổi về lớp ${esc(activeCls.name)} hoặc lịch giảng dạy.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="cls_msg_txt" placeholder="Nhập nội dung trao đổi gửi ${esc(homeroomT.name)} (GVCN lớp ${esc(activeCls.name)})..." style="flex:1;min-width:250px" onkeydown="if(event.key==='Enter')sendClassContact('${activeCls.id}','${homeroomT.id}')">
+              <button class="pr" onclick="sendClassContact('${activeCls.id}','${homeroomT.id}')">📤 Gửi liên hệ</button>
+            </div>
+            ${clsMsgs.length ? `<div style="margin-top:12px">
+              <b>Lịch sử trao đổi với GVCN lớp ${esc(activeCls.name)} (${clsMsgs.length}):</b>
+              ${clsMsgs.map(m => `<div class="sg" style="margin-top:6px">
+                <div class="mu" style="font-size:12px">${esc(m.at)} · <b>${esc(m.fromName)}</b> (${esc(m.fromRole)}) gửi tới <b>${esc(m.tname)}</b>:</div>
+                <div>${esc(m.text)}</div>
+                ${m.reply
+                  ? `<div class="okc" style="margin-top:4px;font-size:13px">↳ <b>${esc(m.tname)} phản hồi (${esc(m.replyAt)}):</b> ${esc(m.reply)}</div>`
+                  : `<div class="mu" style="margin-top:3px;font-size:12px">⏳ Đang chờ giáo viên phản hồi</div>`}
+              </div>`).join('')}
+            </div>` : ''}
+          </div>` : ''}
+
+          ${can ? `<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="mu" style="font-size:12px">Khu vực quản trị lớp học (được bảo vệ tránh xóa nhầm):</span>
+            ${delClsStep === activeCls.id
+              ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                  <span class="er" style="font-size:12px;font-weight:600">Gõ chính xác tên lớp <b>${esc(activeCls.name)}</b> để xác nhận xóa:</span>
+                  <input id="del_cls_confirm" placeholder="${esc(activeCls.name)}" style="width:90px;padding:4px 8px">
+                  <button class="sm erb" onclick="confirmDelC('${activeCls.id}')">Xác nhận xóa vĩnh viễn</button>
+                  <button class="sm" onclick="delClsStep=null;draw()">Hủy</button>
+                </div>`
+              : `<button class="sm" style="color:var(--er);border-color:var(--er)" onclick="delClsStep='${activeCls.id}';draw()">🗑️ Yêu cầu xóa lớp ${esc(activeCls.name)}...</button>`}
+          </div>` : ''}
+        </div>` : ''}
+
         <div class="card ov">
-          <h3>Số tiết/tuần theo khối (Chương trình GDPT 2018, mỗi tiết 35 phút)</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <div>
+              <h3 style="margin:0">📚 Định mức số tiết mỗi tuần theo khối (Chương trình GDPT 2018)</h3>
+              <p class="mu" style="margin:2px 0 0;font-size:12px">${can ? 'Giáo vụ có thể điều chỉnh số tiết/tuần của từng môn theo khối rồi bấm Lưu.' : 'Bảng định mức số tiết/tuần áp dụng cho toàn trường.'}</p>
+            </div>
+            ${can ? `<button class="pr" onclick="saveSubPeriods()">💾 Lưu số tiết mỗi tuần</button>` : ''}
+          </div>
           <table>
-            <tr><th>Môn</th>${[1, 2, 3, 4, 5].map(g => `<th>Khối ${g}</th>`).join('')}</tr>
-            ${SUB.map(s => `<tr><td>${s.n}</td>${s.per.map(n => `<td>${n || '–'}</td>`).join('')}</tr>`).join('')}
-            <tr><th>Tổng cộng</th><th>25</th><th>25</th><th>28</th><th>30</th><th>30</th></tr>
+            <tr><th>Môn học</th>${[1, 2, 3, 4, 5].map(g => `<th>Khối ${g}</th>`).join('')}</tr>
+            ${SUB.map(s => `<tr>
+              <td><b>${s.n}</b></td>
+              ${[0, 1, 2, 3, 4].map(gIdx => {
+                const val = getSubPer(s, gIdx);
+                return `<td>${can
+                  ? `<input id="sp_${s.id}_${gIdx}" type="number" min="0" max="15" value="${val}" style="width:62px;padding:3px 6px;text-align:center">`
+                  : (val || '–')}</td>`;
+              }).join('')}
+            </tr>`).join('')}
+            <tr>
+              <th>Tổng số tiết/tuần</th>
+              ${[0, 1, 2, 3, 4].map(gIdx => `<th>${SUB.reduce((acc, s) => acc + getSubPer(s, gIdx), 0)} tiết</th>`).join('')}
+            </tr>
           </table>
         </div>`;
       },
@@ -1527,7 +2038,7 @@
                   <td>${esc(mNames)}</td>
                   <td>${esc(x.wishTeacherNote || '–')}</td>
                   <td>${wishBadge(x)}</td>
-                  ${isA ? `<td>
+                  ${isA ? `<td style="white-space:nowrap">
                     <button class="sm" onclick="wt='${x.id}';draw()">Xem lưới</button>
                     ${x.wishStatus === 'PENDING' || x.wishStatus === 'DIRTY' ? `<button class="sm okb" onclick="approveWish('${x.id}')">✔ Duyệt</button>` : ''}
                     ${x.wishStatus === 'PENDING' || x.wishStatus === 'APPROVED' ? `<button class="sm" onclick="rejBoxId=rejBoxId==='${x.id}'?null:'${x.id}';draw()">↩ Yêu cầu sửa</button>` : ''}
@@ -1606,6 +2117,37 @@
 
         return `<h2>Xếp lịch & xử lý xung đột</h2>
         ${S.ret ? `<div class="box w">Hiệu trưởng trả lại Dự thảo: ${esc(S.ret.note || '(không ghi chú)')}</div>` : ''}
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <div>
+              <h3 style="margin:0">🎛️ Thiết lập thứ tự ưu tiên xếp lịch AI (Giáo vụ tự chọn)</h3>
+              <p class="mu" style="margin:2px 0 0;font-size:12px">Dùng nút <b>▲ / ▼</b> để đổi thứ tự ưu tiên từ cao xuống thấp. Tích chọn để bật hoặc bỏ tích để tắt các ưu tiên mong muốn.</p>
+            </div>
+            <button class="sm" onclick="resetRules()">↺ Đặt lại mặc định</button>
+          </div>
+
+          ${S.rules.map((r, idx) => `
+            <div class="prio-row ${r.enabled ? '' : 'off'}">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px">
+                <div class="prio-num" style="${r.enabled ? '' : 'background:var(--mu)'}">${idx + 1}</div>
+                <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleRule(${idx})" title="Bật / tắt quy tắc ưu tiên này" style="width:17px;height:17px;cursor:pointer">
+                <div>
+                  <div>
+                    <b>${esc(r.name)}</b>
+                    ${r.optional ? '<span class="tag pr" style="margin-left:6px">Ưu tiên tùy chọn</span>' : '<span class="tag ok" style="margin-left:6px">Quy tắc cốt lõi</span>'}
+                  </div>
+                  <div class="mu" style="font-size:12px">${esc(r.desc)}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:4px;align-items:center">
+                <button class="sm" ${idx === 0 ? 'disabled' : ''} onclick="moveRule(${idx}, -1)" title="Đưa lên ưu tiên cao hơn">▲ Lên</button>
+                <button class="sm" ${idx === S.rules.length - 1 ? 'disabled' : ''} onclick="moveRule(${idx}, 1)" title="Hạ xuống ưu tiên thấp hơn">▼ Xuống</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
         <div class="card" style="border-color:${aiBlockedReason ? 'var(--wa)' : 'var(--ok)'}">
           <h3>Điều kiện kích hoạt AI xếp lịch</h3>
           <p>Đã duyệt nguyện vọng: <b class="okc">${appr}/${S.teachers.length}</b> GV · Chờ Giáo vụ duyệt: <b class="${pend ? 'er' : 'okc'}">${pend}</b> GV · Chưa gửi: <b>${unsub}</b> GV</p>
@@ -1616,23 +2158,17 @@
                    ${pend === 0 && S.open ? `<button class="sm pr" onclick="S.open=false;save();draw()">🔒 Khóa đợt đăng ký để AI chạy ngay</button>` : ''}
                  </div>
                </div>`
-            : `<div class="box s">✔ Đợt đăng ký đã khóa và không còn đơn chờ duyệt! AI sẵn sàng xếp thời khóa biểu. <button class="sm" onclick="S.open=true;save();draw()">Mở lại đợt đăng ký</button></div>`}
-          <div class="box i" style="margin-bottom:10px">
-            <b>4 cấp độ ưu tiên của thuật toán AI:</b>
-            <ol style="margin:4px 0 0 18px;padding:0">
-              <li><b>Bắt buộc 1:</b> Không trùng giáo viên cùng một tiết học.</li>
-              <li><b>Bắt buộc 2:</b> Không xếp vào buổi giáo viên báo bận (✕) đã được duyệt.</li>
-              <li><b>Ưu tiên 3:</b> Xếp Toán, Tiếng Việt buổi sáng và ưu tiên buổi giáo viên đăng ký mong muốn (★).</li>
-              <li><b>Ưu tiên 4 (Liền mạch):</b> Xếp các tiết dạy của giáo viên <b>liên tục không ngắt quãng</b> trong mỗi buổi (ví dụ ưu tiên tiết 1–2 liền nhau, tránh tiết 1 rồi trống tiết 2–3 mới dạy tiết 4).</li>
-            </ol>
-          </div>
+            : `<div class="box s">✔ Đợt đăng ký đã khóa và không còn đơn chờ duyệt! AI sẵn sàng xếp thời khóa biểu theo đúng thứ tự ưu tiên phía trên. <button class="sm" onclick="S.open=true;save();draw()">Mở lại đợt đăng ký</button></div>`}
           <button class="pr" ${aiBlockedReason ? 'disabled' : ''} onclick="runNow()">🤖 Chạy AI xếp lịch vào Bản Dự thảo</button> <span class="mu">Lần chạy mới thay thế Dự thảo hiện tại.</span>
         </div>
+
         ${underL.length ? `<div class="card"><h3 class="wa">Cảnh báo định mức tối thiểu (${underL.length} GV)</h3><div class="box w">Các giáo viên sau đang có số tiết thấp hơn định mức tối thiểu/tuần: ${underL.map(t => `<b>${esc(t.name)}</b> (${A0.load[t.id]}/${getMinL(t)} tiết)`).join(', ')}. Bạn có thể điều chỉnh phân công ở mục <a href="#" onclick="go('gv');return false">Tài khoản & phân công</a>.</div></div>` : ''}
         ${pg.length ? `<div class="card"><h3 class="er">Thiếu giáo viên (${pg.length})</h3>${pg.slice(0, 5).map(g => `<div class="box">${esc(pmsg(g))}</div>${sug(fixSug(g, A0.load))}`).join('')}${pg.length > 5 ? `<p class="mu">… và ${pg.length - 5} vấn đề khác, xử lý xong các mục trên sẽ hiện tiếp.</p>` : ''}</div>` : ''}
+
         <div class="card">
           <h3>Kết quả Bản Dự thảo: ${A.placed}/${A.req} tiết · Xung đột: <span class="${cf.length ? 'er' : 'okc'}">${cf.length}</span></h3>
-          <p class="mu">Tiết trống của lớp: <b>${cgaps(S.draft)}</b> · Tiết trống ngắt quãng của giáo viên: <b class="${tgaps(S.draft) === 0 ? 'okc' : ''}">${tgaps(S.draft)}</b></p>
+          <p class="mu">Tiết trống buổi sáng của lớp: <b class="${cmorngaps(S.draft) === 0 ? 'okc' : 'er'}">${cmorngaps(S.draft)}</b> · Tổng tiết trống lớp: <b>${cgaps(S.draft)}</b> · Tiết trống ngắt quãng GV: <b class="${tgaps(S.draft) === 0 ? 'okc' : ''}">${tgaps(S.draft)}</b></p>
+          ${cf.length ? `<div class="box i">Hệ thống đã tự động chấm điểm và đánh dấu <b>⭐ Ưu tiên áp dụng</b> cho phương án thuận tiện nhất với <b>giáo viên yêu cầu</b>, đồng thời sẽ gửi thông báo cho <b>giáo viên còn lại</b> ngay khi bạn bấm áp dụng.</div>` : ''}
           ${cf.slice(0, 6).map(x => `<div class="box">${esc(x.msg)}</div>${sug(cfSug(x, A0.load))}`).join('')}
           ${cf.length > 6 ? `<p class="mu">Còn ${cf.length - 6} xung đột khác, xử lý xong các mục trên sẽ hiện tiếp.</p>` : ''}
           ${why.length ? `<div class="box w"><b>Chưa gửi được Hiệu trưởng vì:</b><ul>${why.map(x => `<li>• ${x}</li>`).join('')}</ul></div>` : S.sub ? `<div class="box i">Đã gửi Hiệu trưởng lúc ${S.sub.at}.</div>` : '<p class="okc">Đã đủ điều kiện gửi duyệt.</p>'}
@@ -1648,6 +2184,20 @@
           OLD: 'Đã bị thay thế bởi lần xếp lịch mới'
         };
         return `<h2>Thay đổi & góp ý của giáo viên</h2>
+        ${S.msgs.length ? `<div class="card">
+          <h3>✉️ Trao đổi liên hệ theo Lớp học (${S.msgs.length})</h3>
+          ${S.msgs.map(m => `<div class="card" style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span><b>Lớp ${esc(m.clsName)}</b> · GVCN: <b>${esc(m.tname)}</b></span>
+              <span class="mu">${esc(m.at)}</span>
+            </div>
+            <p style="margin:6px 0">${esc(m.fromRole)} nhắn: "${esc(m.text)}"</p>
+            ${m.reply
+              ? `<div class="box s" style="margin:4px 0 0"><b>${esc(m.tname)} phản hồi (${esc(m.replyAt)}):</b> ${esc(m.reply)} ${!m.seenByAdmin ? `<button class="sm" style="margin-left:8px" onclick="S.msgs.find(x=>x.id==='${m.id}').seenByAdmin=true;save();draw()">Đã xem</button>` : ''}</div>`
+              : '<span class="mu" style="font-size:12px">⏳ Đang chờ giáo viên phản hồi</span>'}
+          </div>`).join('')}
+        </div>` : ''}
+
         <div class="card">
           <h3>💬 Góp ý Thời khóa biểu dự kiến từ giáo viên (${S.draftFb.length})</h3>
           <p class="mu">Giáo viên xem TKB Dự kiến (Bản Dự thảo) và gửi góp ý trực tiếp tại đây để bạn cân nhắc điều chỉnh trước khi trình Hiệu trưởng.</p>
@@ -1667,12 +2217,12 @@
         </div>
 
         <div class="card">
-          <h3>🔄 Phản hồi các thay đổi xử lý xung đột (${S.chg.length})</h3>
-          <p class="mu">Mỗi lần bấm Áp dụng xử lý xung đột, giáo viên liên quan nhận thông báo. Nếu họ từ chối kèm lý do, bạn chọn: chấp nhận (hoàn tác) hoặc giữ nguyên.</p>
+          <h3>🔄 Thông báo & phản hồi các thay đổi xử lý xung đột (${S.chg.length})</h3>
+          <p class="mu">Khi áp dụng phương án ưu tiên cho giáo viên yêu cầu, hệ thống gửi thông báo cho giáo viên còn lại tại đây.</p>
           ${S.chg.length ? S.chg.map(c => `<div class="card" style="margin-bottom:8px">
-            <div class="mu">${c.at} · ${esc(c.by)}</div>
+            <div class="mu">${c.at} · ${esc(c.by)} ${c.reqId && T(c.reqId) ? `· Ưu tiên cho GV yêu cầu: <b>${esc(T(c.reqId).name)}</b>` : ''}</div>
             <p><b>${esc(c.text)}</b></p>
-            ${c.tids.map(t => `<div>${esc(T(t)?.name || '?')}: ${
+            ${c.tids.map(t => `<div>🔔 Giáo viên nhận thông báo — <b>${esc(T(t)?.name || '?')}</b>: ${
               c.resp[t] === 'OK'
                 ? '<span class="okc">Đồng ý</span>'
                 : c.resp[t] === 'REJ'
@@ -1691,30 +2241,48 @@
       inbox() {
         const me = cu.id;
         const L = S.chg.filter(c => c.tids.includes(me));
-        return `<h2>Thông báo</h2>
-        ${L.length ? L.map(c => {
-          const r = c.resp[me];
-          return `<div class="card">
-            <div class="mu">${c.at} · ${esc(c.by)} đã thay đổi lịch</div>
-            <p><b>${esc(c.text)}</b></p>
-            ${c.fin === 'OLD'
-              ? '<span class="tag">Đã được thay thế bởi lần xếp lịch mới</span>'
-              : r === 'P'
-                ? `<p>Thay đổi này ảnh hưởng đến lịch dạy của bạn. Bạn có đồng ý không?</p>
-                   <p><input id="rs_${c.id}" placeholder="Lý do (bắt buộc nếu không đồng ý)" style="width:100%;max-width:420px"></p>
-                   <button class="pr" onclick="tr('${c.id}',1)">Đồng ý</button>
-                   <button onclick="tr('${c.id}',0)">Không đồng ý</button>`
-                : r === 'OK'
-                  ? '<span class="okc">✔ Bạn đã đồng ý</span>'
-                  : `<div class="box w">Bạn đã từ chối: ${esc(c.rs[me])}</div>${
-                      c.fin === 'REVERTED'
-                        ? '<span class="okc">Giáo vụ đã chấp nhận lý do và hoàn tác thay đổi.</span>'
-                        : c.fin === 'KEPT'
-                          ? `<span class="er">Giáo vụ giữ nguyên phương án${c.reply ? ': ' + esc(c.reply) : ''}</span>`
-                          : '<span class="mu">Đang chờ Giáo vụ xem xét.</span>'
-                    }`}
-          </div>`;
-        }).join('') : '<div class="card mu">Chưa có thông báo nào.</div>'}`;
+        const myMsgs = S.msgs.filter(m => m.tid === me);
+        return `<h2>Thông báo & Liên hệ</h2>
+        ${myMsgs.length ? `<div class="card" style="border-color:var(--pr)">
+          <h3>✉️ Tin nhắn liên hệ từ Ban Giám Hiệu / Giáo vụ (${myMsgs.length})</h3>
+          ${myMsgs.map(m => `<div class="card" style="margin-bottom:8px">
+            <div class="mu">${esc(m.at)} · <b>${esc(m.fromName)}</b> (${esc(m.fromRole)}) liên hệ về <b>Lớp ${esc(m.clsName)}</b></div>
+            <p style="margin:6px 0"><b>${esc(m.text)}</b></p>
+            ${m.reply
+              ? `<div class="box s" style="margin:4px 0 0">✔ Bạn đã phản hồi (${esc(m.replyAt)}): ${esc(m.reply)}</div>`
+              : `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+                  <input id="mrep_${m.id}" placeholder="Nhập phản hồi gửi lại ${esc(m.fromRole)}..." style="flex:1;min-width:220px">
+                  <button class="sm pr" onclick="replyClassContact('${m.id}')">Gửi phản hồi</button>
+                </div>`}
+          </div>`).join('')}
+        </div>` : ''}
+
+        <div class="card">
+          <h3>🔔 Thông báo điều chỉnh thời khóa biểu (${L.length})</h3>
+          ${L.length ? L.map(c => {
+            const r = c.resp[me];
+            return `<div class="card" style="margin-bottom:8px">
+              <div class="mu">${c.at} · ${esc(c.by)} đã điều chỉnh lịch</div>
+              <p><b>${esc(c.text)}</b></p>
+              ${c.fin === 'OLD'
+                ? '<span class="tag">Đã được thay thế bởi lần xếp lịch mới</span>'
+                : r === 'P'
+                  ? `<p>Thay đổi này ảnh hưởng đến lịch dạy của bạn. Bạn có đồng ý không?</p>
+                     <p><input id="rs_${c.id}" placeholder="Lý do (bắt buộc nếu không đồng ý)" style="width:100%;max-width:420px"></p>
+                     <button class="pr" onclick="tr('${c.id}',1)">Đồng ý</button>
+                     <button onclick="tr('${c.id}',0)">Không đồng ý</button>`
+                  : r === 'OK'
+                    ? '<span class="okc">✔ Bạn đã đồng ý</span>'
+                    : `<div class="box w">Bạn đã từ chối: ${esc(c.rs[me])}</div>${
+                        c.fin === 'REVERTED'
+                          ? '<span class="okc">Giáo vụ đã chấp nhận lý do và hoàn tác thay đổi.</span>'
+                          : c.fin === 'KEPT'
+                            ? `<span class="er">Giáo vụ giữ nguyên phương án${c.reply ? ': ' + esc(c.reply) : ''}</span>`
+                            : '<span class="mu">Đang chờ Giáo vụ xem xét.</span>'
+                      }`}
+            </div>`;
+          }).join('') : '<div class="mu">Chưa có thông báo điều chỉnh lịch nào.</div>'}
+        </div>`;
       },
 
       tkb() {
@@ -1751,7 +2319,6 @@
           </tr>`).join('')}
         </table></div>`;
 
-        // Khung góp ý dành riêng cho Giáo viên khi xem TKB Dự kiến (Bản Dự thảo)
         let teacherFeedbackBox = '';
         if (isT && view === 'DRAFT') {
           const myFbs = S.draftFb.filter(f => f.tid === cu.id);
@@ -1810,7 +2377,7 @@
         return `<h2>Phê duyệt & công bố</h2>
         <div class="card">
           <h3>Nhiệm vụ cần Hiệu trưởng phê duyệt (${pTasks.length})</h3>
-          <p>Bản Dự thảo: <b>${A.placed}/${A.req}</b> tiết · Xung đột: <b class="${cf.length ? 'er' : 'okc'}">${cf.length}</b> · Tiết trống lớp: <b>${cgaps(S.draft)}</b> · Tiết trống ngắt quãng GV: <b>${tgaps(S.draft)}</b> · Phản hồi GV chưa xử lý: <b class="${rej ? 'er' : 'okc'}">${rej}</b></p>
+          <p>Bản Dự thảo: <b>${A.placed}/${A.req}</b> tiết · Xung đột: <b class="${cf.length ? 'er' : 'okc'}">${cf.length}</b> · Tiết trống buổi sáng lớp: <b>${cmorngaps(S.draft)}</b> · Tiết trống ngắt quãng GV: <b>${tgaps(S.draft)}</b> · Phản hồi GV chưa xử lý: <b class="${rej ? 'er' : 'okc'}">${rej}</b></p>
           ${S.sub
             ? `<div class="box i">Giáo vụ đã gửi duyệt lúc <b>${S.sub.at}</b>. Bạn có thể xem chi tiết Dự thảo ở mục <i>Thời khóa biểu</i> trước khi quyết định.</div>`
             : '<div class="box w">Hiện không có Bản Dự thảo mới nào chờ duyệt.</div>'}
@@ -1856,8 +2423,10 @@
     function saveT() {
       const nm = ed.name.trim();
       const u = ed.u.trim().toLowerCase();
-      const minL = Math.max(0, Number(ed.minL) || 0);
-      const maxL = Math.max(minL, Number(ed.maxL) || DEF_MAXL);
+      const minInput = $('#ed_minL') ? $('#ed_minL').value : ed.minL;
+      const maxInput = $('#ed_maxL') ? $('#ed_maxL').value : ed.maxL;
+      const minL = Math.max(0, Number(minInput) || 0);
+      const maxL = Math.max(minL, Number(maxInput) || DEF_MAXL);
       if (!nm || !u || !ed.p) return say('Nhập họ tên, tên đăng nhập và mật khẩu.', 'e');
       if (!ed.subjects.length || !ed.grades.length) return say('Chọn ít nhất 1 môn và 1 khối lớp.', 'e');
       if (users().some(x => x.u.toLowerCase() === u && x.id !== ed.id)) return say('Tên đăng nhập đã tồn tại.', 'e');
@@ -1897,7 +2466,7 @@
       S.sub = null;
       save();
       draw();
-      say('Đã lưu tài khoản, định mức tiết tối thiểu và phân công chuyên ngành.', 's');
+      say(`Đã lưu tài khoản ${nm} (định mức ${minL}–${maxL} tiết/tuần)!`, 's');
     }
 
     function delT(id) {
@@ -1914,16 +2483,26 @@
       if (!n) return say('Nhập tên lớp.', 'e');
       if (CM(n)) return say('Tên lớp đã tồn tại.', 'e');
       S.classes.push({ id: n, name: n, g: +$('#cg').value });
+      selCls = n;
       save();
       draw();
       say('Đã thêm lớp ' + n + '. Hãy cấp tài khoản GVCN cho lớp này ở mục Tài khoản & phân công.', 's');
     }
 
-    function delC(id) {
-      S.classes = S.classes.filter(c => c.id !== id);
+    function confirmDelC(id) {
+      const c = CM(id);
+      if (!c) return;
+      const typed = ($('#del_cls_confirm')?.value || '').trim().toUpperCase();
+      if (typed !== c.name.toUpperCase()) {
+        return say(`Tên lớp nhập xác nhận chưa khớp (cần nhập đúng "${c.name}").`, 'e');
+      }
+      S.classes = S.classes.filter(x => x.id !== id);
       S.teachers.forEach(t => { if (t.cls === id) t.cls = null; });
+      delClsStep = null;
+      selCls = S.classes[0]?.id || null;
       save();
       draw();
+      say(`Đã xóa lớp ${c.name}.`, 'w');
     }
 
     function pick(c, d, p) {
@@ -1990,11 +2569,22 @@
       sel = null;
       ed = null;
       rejBoxId = null;
+      delClsStep = null;
       draw();
     }
 
+    // Chuyển đổi tài khoản: Hiệu trưởng vào mọi TK; Giáo vụ vào mọi TK trừ Hiệu trưởng
     function asU(id) {
-      cu = id ? users().find(u => u.id === id) : base;
+      if (!id) {
+        cu = base;
+      } else {
+        const target = users().find(u => u.id === id);
+        if (!target) return;
+        if (base.role === 'A' && target.role === 'P') {
+          return say('Giáo vụ không được phép đăng nhập vào tài khoản Hiệu trưởng.', 'e');
+        }
+        cu = target;
+      }
       page = 'home';
       sel = null;
       ed = null;
@@ -2037,18 +2627,16 @@
             <input id="lp" type="password" placeholder="Nhập mật khẩu" onkeydown="if(event.key==='Enter')doLogin()">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
               <button class="pr" onclick="doLogin()">Đăng nhập</button>
-              <button class="sm" onclick="resetAll(true)">🔄 Làm mới dữ liệu gốc</button>
             </div>
-            <p class="mu" style="margin-bottom:0;margin-top:10px;font-size:13px">Tài khoản có sẵn (mật khẩu <b>123</b>): <b>hieutruong</b>, <b>giaovu</b>, giáo viên <b>gv01</b> đến <b>gv${('0' + S.teachers.length).slice(-2)}</b>.</p>
           </div>
 
           <div class="card">
             <h3>📖 Hướng dẫn vận hành hệ thống</h3>
-            <div class="guide-step"><div class="g-num">1</div><div><b>Phân công giảng dạy (Giáo vụ):</b> Đăng nhập <b>giaovu</b> → vào mục <i>Tài khoản & phân công</i> để kiểm tra lớp chủ nhiệm, môn dạy, khối lớp hoặc cấp thêm tài khoản giáo viên mới.</div></div>
-            <div class="guide-step"><div class="g-num">2</div><div><b>Chọn & Gửi nguyện vọng (Giáo viên):</b> Giáo viên đăng nhập mã được cấp (<b>gv01</b>...), vào <i>Đăng ký nguyện vọng</i> chọn buổi muốn dạy (<b>★</b>), buổi bận (<b>✕</b>), môn mong muốn rồi bấm <b>"📤 Gửi nguyện vọng cho Giáo vụ"</b>.</div></div>
+            <div class="guide-step"><div class="g-num">1</div><div><b>Phân công & định mức tiết (Giáo vụ):</b> Đăng nhập tài khoản Giáo vụ → vào mục <i>Tài khoản & phân công</i> để cập nhật số tiết mỗi tuần, lớp chủ nhiệm, chuyên ngành hoặc cấp thêm tài khoản giáo viên mới.</div></div>
+            <div class="guide-step"><div class="g-num">2</div><div><b>Chọn & Gửi nguyện vọng (Giáo viên):</b> Giáo viên đăng nhập tài khoản được cấp, vào <i>Đăng ký nguyện vọng</i> chọn buổi muốn dạy (<b>★</b>), buổi bận (<b>✕</b>), môn mong muốn rồi bấm <b>"📤 Gửi nguyện vọng cho Giáo vụ"</b>.</div></div>
             <div class="guide-step"><div class="g-num">3</div><div><b>Duyệt nguyện vọng (Giáo vụ):</b> Giáo vụ vào mục <i>Đăng ký nguyện vọng</i> xem danh sách giáo viên đã gửi và bấm <b>✔ Duyệt</b> (hoặc <b>↩ Yêu cầu sửa</b>).</div></div>
-            <div class="guide-step"><div class="g-num">4</div><div><b>Chạy AI xếp lịch & xử lý xung đột (Giáo vụ):</b> Sau khi duyệt xong nguyện vọng (hoặc khóa đợt đăng ký), vào mục <i>Xếp lịch & xung đột</i> để kích hoạt <b>AI tự động xếp lịch</b> vào Bản Dự thảo và gửi lên Hiệu trưởng.</div></div>
-            <div class="guide-step"><div class="g-num">5</div><div><b>Phê duyệt & Công bố (Hiệu trưởng):</b> Hiệu trưởng đăng nhập <b>hieutruong</b>, kiểm tra Bản Dự thảo và bấm <b>Phê duyệt và công bố Chính thức</b> để toàn trường xem lịch dạy.</div></div>
+            <div class="guide-step"><div class="g-num">4</div><div><b>Thiết lập thứ tự ưu tiên & Chạy AI (Giáo vụ):</b> Vào mục <i>Xếp lịch & xung đột</i> để tự sắp xếp thứ tự ưu tiên, bật/tắt các ưu tiên mong muốn, chạy AI xếp lịch và xử lý xung đột theo phương án ưu tiên.</div></div>
+            <div class="guide-step"><div class="g-num">5</div><div><b>Phê duyệt & Công bố (Hiệu trưởng):</b> Hiệu trưởng kiểm tra Bản Dự thảo và bấm <b>Phê duyệt và công bố Chính thức</b> để toàn trường xem lịch dạy.</div></div>
           </div>
         </div>`;
         return;
@@ -2057,15 +2645,28 @@
       const ns = NAV.filter(n => n.r.includes(rl()));
       if (!ns.some(n => n.id === page)) page = 'home';
 
+      // Hiệu trưởng được đăng nhập tất cả tài khoản; Giáo vụ được đăng nhập tất cả tài khoản TRỪ Hiệu trưởng
+      const switchableUsers = base.role === 'P'
+        ? users().filter(u => u.id !== base.id)
+        : base.role === 'A'
+          ? users().filter(u => u.role !== 'P' && u.id !== base.id)
+          : [];
+
       app.innerHTML = `<div class="top">
         <b>📅 TKB Tiểu học</b>
         <span class="rb" style="background:${R[base.role].c}">${R[base.role].n}${base.role === 'T' ? ': ' + esc(base.name) : ''}</span>
         <div class="rgt">
-          ${base.role === 'P' ? `<select onchange="asU(this.value)"><option value="">Đăng nhập với tư cách…</option>${users().filter(u => u.id !== base.id).map(u => `<option value="${u.id}" ${cu.id === u.id ? 'selected' : ''}>${R[u.role].n}: ${esc(u.name)}</option>`).join('')}</select>` : ''}
+          ${switchableUsers.length ? `<select onchange="asU(this.value)" title="Đăng nhập nhanh vào tài khoản khác">
+            <option value="">🔑 Đăng nhập tài khoản khác…</option>
+            ${switchableUsers.map(u => `<option value="${u.id}" ${cu.id === u.id ? 'selected' : ''}>${R[u.role].n}: ${esc(u.name)} (${esc(u.u)})</option>`).join('')}
+          </select>` : ''}
           <button onclick="out()">Đăng xuất</button>
         </div>
       </div>
-      ${cu !== base ? `<div class="bar">Đang thao tác với tư cách <b>${esc(cu.name)}</b> (${R[cu.role].n}), quyền hạn theo đúng tài khoản này. <button class="sm" onclick="asU('')">Quay lại tài khoản Hiệu trưởng</button></div>` : ''}
+      ${cu !== base ? `<div class="bar">
+        <span>Đang thao tác với tư cách <b>${esc(cu.name)}</b> (${R[cu.role].n}), quyền hạn theo đúng tài khoản này.</span>
+        <button class="sm pr" onclick="asU('')">← Quay lại tài khoản ${R[base.role].n}</button>
+      </div>` : ''}
       <div class="lay">
         <nav>${ns.map(n => {
           const b = n.b ? n.b() : 0;
